@@ -49,11 +49,7 @@ npm start          # http://localhost:3000
 
 ## Deploying
 
-```sh
-npm run deploy
-```
-
-This builds the site, runs the post-build step, and publishes `build/` to the `gh-pages` branch. The custom domain is kept by `public/CNAME`.
+Every push to `main` is built and published to GitHub Pages by the workflow in `.github/workflows/deploy.yml`. The build also runs the post-build step, and a failed build is never published. The custom domain (miiree12lb.site) is set in the repository's **Settings → Pages**. To redeploy without a new commit, run the workflow manually from the repository's **Actions** tab.
 
 ## Privacy
 

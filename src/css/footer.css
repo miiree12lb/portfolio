@@ -61,3 +61,11 @@
 #footer-text .nowrap {
     white-space: nowrap;
 }
+
+/* Narrow screens: the copyright wraps onto two lines; keep its column only as wide as
+   its longest line, so the logo and text stay centred as one group */
+@media (max-width: 480px) {
+    .footer-icons-text {
+        width: min-content;
+    }
+}
