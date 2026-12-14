@@ -47,11 +47,11 @@ export default function Home() {
                         <Link to="/projects" className="btn-primary">
                             See my projects
                         </Link>
-                        <a href={VIDEOS_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary">
-                            Watch my videos <ExternalLink size={16} />
-                        </a>
                         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary">
                             GitHub <ExternalLink size={16} />
+                        </a>
+                        <a href={VIDEOS_URL} target="_blank" rel="noopener noreferrer" className="btn-tertiary">
+                            Watch my videos <ExternalLink size={16} />
                         </a>
                     </div>
 

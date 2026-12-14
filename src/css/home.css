@@ -104,6 +104,26 @@
     gap: 12px;
 }
 
+/* Third action, lighter than the outlined button: a plain link with the same height,
+   so the row stays aligned. Order of weight: projects, GitHub, videos. */
+.btn-tertiary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 8px;
+    color: var(--gold-text);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.btn-tertiary:hover {
+    color: var(--hover-color);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+}
+
 .btn-primary {
     display: inline-flex;
     align-items: center;
