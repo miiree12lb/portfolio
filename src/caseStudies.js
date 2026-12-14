@@ -11,7 +11,7 @@ const caseStudies = [
         published: true,
         title: "Cleaning Scheduler",
         tagline: "A web app for shared houses that rotates cleaning tasks fairly every week, with house rules and a history of who did what.",
-        period: "Nov 2026 – Present",
+        period: "Nov – Dec 2026",
         role: "Designer & full-stack developer",
         team: "Solo project",
         stack: ["TypeScript", "React", "Vite", "Hono", "Cloudflare Workers", "Cloudflare D1", "Vitest"],
@@ -69,7 +69,7 @@ const caseStudies = [
         ],
 
         results: [
-            { value: "In use", label: "by my house every week since November 2026" },
+            { value: "Used", label: "by a real shared house, November – December 2026" },
         ],
 
         learnings: "This was the first project where I applied what MenuMentor taught me: the scheduling logic is a pure function with tests, and every query uses bound parameters. Writing decisions down before coding made the edge cases visible early. The catch is that the document has to evolve with the code, and some entries, like sign-in, are already behind it.",

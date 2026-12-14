@@ -38,7 +38,7 @@ export default function Home() {
                             Originally from Barcelona, I'm studying for an MSc in Computer Science at{" "}
                             <strong>TU Delft</strong>, after a BSc in Technical Computer Science at the{" "}
                             <strong>University of Twente</strong>. I build web apps that people rely on, like the website
-                            of Spain's informatics olympiad for girls and a chore scheduler my house uses every week, and
+                            of Spain's informatics olympiad for girls and a chore scheduler for shared houses, and
                             I make short videos that explain topics like cryptography and programming paradigms.
                         </p>
                     </div>
