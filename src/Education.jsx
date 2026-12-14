@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { GraduationCap, Calendar, Award, BookOpen, ExternalLink, Code, Layers, ArrowRight, ClockFading } from "lucide-react";
+import { GraduationCap, Calendar, Award, BookOpen, ExternalLink, Code, Layers, ClockFading } from "lucide-react";
 import "./css/root.css";
 import "./css/education.css";
 
@@ -334,7 +334,7 @@ export default function Education() {
                         </div>
 
                         <button className="btn-inline" onClick={openSubjectSummaryUTPopup}>
-                            View complete subject summary <ArrowRight size={16} />
+                            View complete subject summary
                         </button>
                     </div>
                 </div>
@@ -349,10 +349,10 @@ export default function Education() {
                             <p className="box-type">Minor</p>
                             <p className="box-desc">Offered by Master Spatial Engineering. Covers spatial data and governance.</p>
                             <div className="badge-group">
-                                <span {...clickable(openSISPopup)}>SIS Module <ArrowRight size={12} aria-hidden="true" /></span>
-                                <span {...clickable(openSPGPopup)}>SPG Module <ArrowRight size={12} aria-hidden="true" /></span>
-                                <span {...clickable(openTEPopup)}>TE Module <ArrowRight size={12} aria-hidden="true" /></span>
-                                <span {...clickable(openChallengeQ2Popup)}>Challenge Q2 <ArrowRight size={12} aria-hidden="true" /></span>
+                                <span {...clickable(openSISPopup)}>SIS Module</span>
+                                <span {...clickable(openSPGPopup)}>SPG Module</span>
+                                <span {...clickable(openTEPopup)}>TE Module</span>
+                                <span {...clickable(openChallengeQ2Popup)}>Challenge Q2</span>
                             </div>
                         </div>
 
@@ -360,14 +360,14 @@ export default function Education() {
                             <h4>Data Science & AI: Seeing through the hype</h4>
                             <p className="box-type">Elective</p>
                             <p className="box-desc">Fundamentals & critical analysis of machine learning, NLP, and distributed big data.</p>
-                            <span className="card-cta">Read details <ArrowRight size={16} /></span>
+                            <span className="card-cta">Read details</span>
                         </div>
 
                         <div className="info-box" {...clickable(openProgrammingParadigmsPopup)}>
                             <h4>Programming Paradigms</h4>
                             <p className="box-type">Elective / Minor</p>
                             <p className="box-desc">Functional programming, concurrency, GPU parallelism, and compiler development.</p>
-                            <span className="card-cta">Read details <ArrowRight size={16} /></span>
+                            <span className="card-cta">Read details</span>
                         </div>
 
                     </div>
@@ -419,13 +419,13 @@ export default function Education() {
                     <div className="overview-card" {...clickable(openSpanishBaccalaureatePopup)}>
                         <h4>Spanish National Baccalaureate</h4>
                         <p>Grade: <strong>8.18/10</strong> (PAU: 11.528/14)</p>
-                        <span className="card-cta">View grade breakdown <ArrowRight size={16} /></span>
+                        <span className="card-cta">View grade breakdown</span>
                     </div>
 
                     <div className="overview-card" {...clickable(openInternationalBaccalaureatePopup)}>
                         <h4>International Baccalaureate (IB)</h4>
                         <p>Grade: <strong>34/45</strong></p>
-                        <span className="card-cta">View grade breakdown <ArrowRight size={16} /></span>
+                        <span className="card-cta">View grade breakdown</span>
                     </div>
                 </div>
             </section>

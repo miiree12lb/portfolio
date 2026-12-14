@@ -4,7 +4,6 @@ import {
     Award, 
     Microscope, 
     ExternalLink, 
-    ArrowRight, 
     Calendar, 
     Compass, 
     FlaskConical 
@@ -184,7 +183,7 @@ export default function Achievements() {
                         </div>
                         <p className="item-location"><Compass size={14} /> Catalan Pyrenees, Spain</p>
                         <p className="item-desc">Selected as 1 of 12 candidates to study climate change impacts on mountain forest resilience.</p>
-                        <span className="btn-read-more">Read details <ArrowRight size={16} /></span>
+                        <span className="btn-read-more">Read details</span>
                     </div>
 
                     {/* Estiu 2 */}
@@ -195,7 +194,7 @@ export default function Achievements() {
                         </div>
                         <p className="item-location"><Compass size={14} /> Geneva, NY, USA</p>
                         <p className="item-desc">Interdisciplinary environmental science program focusing on sustainability models and eco-lodge engineering.</p>
-                        <span className="btn-read-more">Read details <ArrowRight size={16} /></span>
+                        <span className="btn-read-more">Read details</span>
                     </div>
 
                     {/* Estiu 3 */}
@@ -206,7 +205,7 @@ export default function Achievements() {
                         </div>
                         <p className="item-location"><Compass size={14} /> Oxford, United Kingdom</p>
                         <p className="item-desc">Intensive 3-week course on AI & Machine Learning theory, neural networks, and computer vision (ResNet18).</p>
-                        <span className="btn-read-more">Read details <ArrowRight size={16} /></span>
+                        <span className="btn-read-more">Read details</span>
                     </div>
 
                 </div>
@@ -229,7 +228,7 @@ export default function Achievements() {
                     Participated in the inaugural edition of the <a href="https://oifem.es/" target="_blank" rel="noopener noreferrer">Women's Spanish Informatics Olympiad</a>. Successfully qualified in the top 15 candidates nationally during the classification round to advance to the national finals.
                 </p>
                 <button className="btn-secondary-action" onClick={() => setActivePopup("diploma")}>
-                    View finalist diploma <ArrowRight size={16} />
+                    View finalist diploma
                 </button>
                 
             </section>
@@ -252,7 +251,7 @@ export default function Achievements() {
                 </p>
 
                 <button className="btn-secondary-action" onClick={() => setActivePopup("fisidabo")}>
-                    Read experiment details <ArrowRight size={16} />
+                    Read experiment details
                 </button>
             </section>
         </div>

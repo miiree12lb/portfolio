@@ -69,7 +69,6 @@
     transform: none;
     border-color: var(--hover-color);
     box-shadow: 0 0 0 1px var(--hover-color); /* reads as a 2px border, without moving the layout */
-    background-color: var(--hover-tint);
 }
 
 #route .content-card:hover,

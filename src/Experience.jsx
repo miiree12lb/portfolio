@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import "./css/root.css";
 import "./css/experience.css";
 
@@ -77,7 +77,7 @@ function RoleLink({ link }) {
     if (link.internal) {
         return (
             <Link to={link.to} className="exp-link">
-                {link.label} <ArrowRight size={16} />
+                {link.label}
             </Link>
         );
     }

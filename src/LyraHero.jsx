@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 
 import "./css/lyraHero.css";
 
@@ -159,7 +158,7 @@ export default function LyraHero() {
             <div className="lyra-bar">
                 <span className="lyra-file">main.lyra</span>
                 <Link to="/projects/lyra" className="lyra-about">
-                    What's Lyra? <ArrowRight size={14} aria-hidden="true" />
+                    What's Lyra?
                 </Link>
             </div>
 

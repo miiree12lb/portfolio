@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { visibleCaseStudies } from "./caseStudies.js";
 import "./css/caseStudy.css";
 import "./css/projects.css";
@@ -26,7 +26,7 @@ export default function Projects() {
                                 <ul className="cs-stack" aria-label="Tech stack">
                                     {cs.stack.map((t) => <li key={t}>{t}</li>)}
                                 </ul>
-                                <span className="featured-cta">Read case study <ArrowRight size={16} /></span>
+                                <span className="featured-cta">Read case study</span>
                             </Link>
                         ))}
                     </div>

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { visibleCaseStudies } from "./caseStudies.js";
 import LyraHero from "./LyraHero.jsx";
 import portrait from "./assets/images/mireia-portrait.jpg";
@@ -45,7 +45,7 @@ export default function Home() {
 
                     <div className="hero-actions">
                         <Link to="/projects" className="btn-primary">
-                            See my projects <ArrowRight size={18} />
+                            See my projects
                         </Link>
                         <a href={VIDEOS_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary">
                             Watch my videos <ExternalLink size={16} />
@@ -64,7 +64,7 @@ export default function Home() {
                     <div className="home-featured-header">
                         <h2>Selected work</h2>
                         <Link to="/projects" className="home-featured-all">
-                            All projects <ArrowRight size={16} />
+                            All projects
                         </Link>
                     </div>
                     <div className="featured-grid">
@@ -76,7 +76,7 @@ export default function Home() {
                                 <ul className="cs-stack" aria-label="Tech stack">
                                     {cs.stack.slice(0, 4).map((t) => <li key={t}>{t}</li>)}
                                 </ul>
-                                <span className="featured-cta">Read case study <ArrowRight size={16} /></span>
+                                <span className="featured-cta">Read case study</span>
                             </Link>
                         ))}
                     </div>
