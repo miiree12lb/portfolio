@@ -47,7 +47,8 @@
     color: var(--text-muted);
 }
 
-/* The navigation shows the photo from 961px up; below that it appears here instead */
+/* The photo appears here only on tablets (771-960px): laptops show it in the navigation bar,
+   phones in their top bar */
 .hero-avatar {
     width: 64px;
     height: 64px;
@@ -56,7 +57,7 @@
     border: 2px solid var(--accent-gold);
 }
 
-@media (min-width: 961px) {
+@media (min-width: 961px), (max-width: 770px) {
     .hero-avatar {
         display: none;
     }

@@ -1,132 +1,77 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import { House, GraduationCap, Briefcase, Award, FolderGit2, Globe } from "lucide-react";
+import { useMediaQuery } from "react-responsive";
 import ThemeToggle from "./ThemeToggle.jsx";
 import "./css/navbar.css";
-import { useMediaQuery } from "react-responsive";
-
-// Dark icons (per utilitzar en fons clars)
-import about_me from "./assets/images/nav icons/about_meBlack.png";
-import education from "./assets/images/nav icons/educationBlack.png";
-import experience from "./assets/images/nav icons/experienceBlack.png";
-import achievements from "./assets/images/nav icons/achievementsBlack.png";
-import projects from "./assets/images/nav icons/projectsBlack.png";
-import interests from "./assets/images/nav icons/interestBlack.png";
-
-// White icons (per utilitzar en fons foscos)
-import about_me_white from "./assets/images/nav icons/about_meWhite.png";
-import education_white from "./assets/images/nav icons/educationWhite.png";
-import experience_white from "./assets/images/nav icons/experienceWhite.png";
-import achievements_white from "./assets/images/nav icons/achievementsWhite.png";
-import projects_white from "./assets/images/nav icons/projectsWhite.png";
-import interests_white from "./assets/images/nav icons/interestWhite.png";
-
-// Selected icons (daurades/destacades)
-import selected_about_me from "./assets/images/nav icons/about_me.png";
-import selected_education from "./assets/images/nav icons/education.png";
-import selected_experience from "./assets/images/nav icons/experience.png";
-import selected_achievements from "./assets/images/nav icons/achievements.png";
-import selected_projects from "./assets/images/nav icons/projects.png";
-import selected_interests from "./assets/images/nav icons/interest.png";
 
 import mireia from "./assets/images/nav icons/mireia.png";
+
+// `short` is the label in the phone tab bar, where there is room for about ten letters
+const navItems = [
+    { path: "/", name: "Home", short: "Home", Icon: House },
+    { path: "/education", name: "Education", short: "Studies", Icon: GraduationCap },
+    { path: "/experience", name: "Experience", short: "Work", Icon: Briefcase },
+    { path: "/achievements", name: "Achievements", short: "Awards", Icon: Award },
+    { path: "/projects", name: "Projects", short: "Projects", Icon: FolderGit2 },
+    { path: "/interests", name: "Interests", short: "Interests", Icon: Globe },
+];
+
+const linkClass = ({ isActive }) => `nav-item ${isActive ? "active" : ""}`;
 
 export default function Navbar({ theme, toggleTheme }) {
     const isDesktop = useMediaQuery({ query: "(min-width: 961px)" });
     const textLinks = useMediaQuery({ query: "(min-width: 771px)" });
 
-    const navItems = [
-        { 
-            path: "/", 
-            name: "Home", 
-            iconDark: about_me, 
-            iconLight: about_me_white, 
-            selectedIcon: selected_about_me 
-        },
-        { 
-            path: "/education", 
-            name: "Education", 
-            iconDark: education, 
-            iconLight: education_white, 
-            selectedIcon: selected_education 
-        },
-        { 
-            path: "/experience", 
-            name: "Experience", 
-            iconDark: experience, 
-            iconLight: experience_white, 
-            selectedIcon: selected_experience 
-        },
-        { 
-            path: "/achievements", 
-            name: "Achievements", 
-            iconDark: achievements, 
-            iconLight: achievements_white, 
-            selectedIcon: selected_achievements 
-        },
-        { 
-            path: "/projects", 
-            name: "Projects", 
-            iconDark: projects, 
-            iconLight: projects_white, 
-            selectedIcon: selected_projects 
-        },
-        { 
-            path: "/interests", 
-            name: "Interests", 
-            iconDark: interests, 
-            iconLight: interests_white, 
-            selectedIcon: selected_interests 
-        }
-    ];
+    // Phones: name, photo and theme switch on top; the pages in a tab bar at the bottom
+    if (!textLinks) {
+        return (
+            <>
+                <header id="nav-container" className="phone-top">
+                    <div id="nav">
+                        <Link to="/" className="phone-identity">
+                            <img src={mireia} width="36" height="36" alt="" />
+                            <span>Mireia Lopez Bruch</span>
+                        </Link>
+                        <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+                    </div>
+                </header>
 
-    const getIconSrc = (item, isActive) => {
-        if (isActive) {
-            return item.selectedIcon;
-        }
-        return theme === "dark" ? item.iconLight : item.iconDark;
-    };
+                <nav className="tab-bar" aria-label="Main">
+                    {navItems.map(({ path, name, short, Icon }) => (
+                        <NavLink key={path} to={path} end={path === "/"} className={linkClass} aria-label={name}>
+                            <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
+                            <span aria-hidden="true">{short}</span>
+                        </NavLink>
+                    ))}
+                </nav>
+            </>
+        );
+    }
 
+    // Tablets and laptops: the pages as text links in the top bar
     return (
         <div id="nav-container">
             <div id="nav">
-                {textLinks && (
-                    <div>
-                        {isDesktop && (
-                            <div id="mireia-container">
-                                <img src={mireia} height={50} alt="Mireia Lopez Bruch" />
-                                <div>
-                                    <h3>Mireia Lopez Bruch</h3>
-                                    <p>MSc CS at TU Delft</p>
-                                </div>
+                <div>
+                    {isDesktop && (
+                        <div id="mireia-container">
+                            <img src={mireia} height={50} alt="Mireia Lopez Bruch" />
+                            <div>
+                                <h3>Mireia Lopez Bruch</h3>
+                                <p>MSc CS at TU Delft</p>
                             </div>
-                        )}
-                    </div>
-                )}
+                        </div>
+                    )}
+                </div>
 
-                <div id="links">
-                    {navItems.map((item, index) => (
-                        <NavLink
-                            key={index}
-                            to={item.path}
-                            className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
-                        >
-                            {({ isActive }) => (
-                                <>
-                                    {textLinks ? (
-                                        <span>{item.name}</span>
-                                    ) : (
-                                        <span className="nav-icon">
-                                            <img
-                                                src={getIconSrc(item, isActive)}
-                                                alt={item.name}
-                                            />
-                                        </span>
-                                    )}
-                                </>
-                            )}
+                <nav id="links" aria-label="Main">
+                    {navItems.map(({ path, name }) => (
+                        <NavLink key={path} to={path} end={path === "/"} className={linkClass}>
+                            <span>{name}</span>
                         </NavLink>
                     ))}
-                </div>
+                </nav>
 
                 <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
             </div>

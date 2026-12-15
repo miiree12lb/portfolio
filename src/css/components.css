@@ -589,3 +589,9 @@
         white-space: nowrap; /* keeps "United Kingdom" on one line */
     }
 }
+
+/* Education overview: the container's gap is the only spacing between its heading, text and facts */
+#route .education-card .details-container > * {
+    margin-top: 0;
+    margin-bottom: 0;
+}
