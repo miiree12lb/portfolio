@@ -1,8 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import {
-    ArrowLeft, ExternalLink, Code2, Calendar, User, Users, Target, Layers, Scale, TriangleAlert, Lightbulb, FileText,
-} from "lucide-react";
+import { ArrowLeft, ExternalLink, Code2, FileText } from "lucide-react";
 import { getCaseStudy, isDev } from "./caseStudies.js";
 import LyraSample from "./LyraSample.jsx";
 import "./css/caseStudy.css";
@@ -16,10 +14,10 @@ function T({ children }) {
     return <span className={todo && isDev ? "cs-todo" : undefined}>{text}</span>;
 }
 
-function Section({ icon: Icon, title, children }) {
+function Section({ title, children }) {
     return (
         <section className="cs-section">
-            <h2><Icon size={20} className="icon-gold" aria-hidden="true" /> {title}</h2>
+            <h2>{title}</h2>
             {children}
         </section>
     );
@@ -103,9 +101,9 @@ export default function CaseStudy() {
                 {hasText(cs.tagline) && <p className="cs-tagline"><T>{cs.tagline}</T></p>}
 
                 <dl className="cs-meta">
-                    {hasText(cs.role) && (<div><dt><User size={14} /> Role</dt><dd><T>{cs.role}</T></dd></div>)}
-                    {hasText(cs.period) && (<div><dt><Calendar size={14} /> Timeline</dt><dd><T>{cs.period}</T></dd></div>)}
-                    {hasText(cs.team) && (<div><dt><Users size={14} /> Team</dt><dd><T>{cs.team}</T></dd></div>)}
+                    {hasText(cs.role) && (<div><dt>Role</dt><dd><T>{cs.role}</T></dd></div>)}
+                    {hasText(cs.period) && (<div><dt>Timeline</dt><dd><T>{cs.period}</T></dd></div>)}
+                    {hasText(cs.team) && (<div><dt>Team</dt><dd><T>{cs.team}</T></dd></div>)}
                 </dl>
 
                 {hasText(cs.stack) && (
@@ -145,19 +143,19 @@ export default function CaseStudy() {
             )}
 
             {hasText(cs.problem) && (
-                <Section icon={Target} title="The problem">
+                <Section title="The problem">
                     {cs.problem.map((p, i) => <p key={i}><T>{p}</T></p>)}
                 </Section>
             )}
 
             {cs.sample && (
-                <Section icon={Code2} title="What Lyra looks like">
+                <Section title="What Lyra looks like">
                     <LyraSample file={cs.sample.file} code={cs.sample.code} output={cs.sample.output} caption={cs.sample.caption} />
                 </Section>
             )}
 
             {hasText(cs.responsibilities) && (
-                <Section icon={User} title="What I owned">
+                <Section title="What I owned">
                     <ul className="cs-list">
                         {cs.responsibilities.map((r, i) => <li key={i}><T>{r}</T></li>)}
                     </ul>
@@ -165,13 +163,13 @@ export default function CaseStudy() {
             )}
 
             {hasText(cs.architecture) && (
-                <Section icon={Layers} title="Architecture">
+                <Section title="Architecture">
                     <p><T>{cs.architecture}</T></p>
                 </Section>
             )}
 
             {hasText(cs.decisions) && (
-                <Section icon={Scale} title="Key decisions & trade-offs">
+                <Section title="Key decisions & trade-offs">
                     <div className="cs-decisions">
                         {cs.decisions.map((d, i) => (
                             <div className="cs-decision" key={i}>
@@ -185,7 +183,7 @@ export default function CaseStudy() {
             )}
 
             {hasText(cs.challenges) && (
-                <Section icon={TriangleAlert} title="Challenges">
+                <Section title="Challenges">
                     {cs.challenges.map((c, i) => (
                         <div className="cs-challenge" key={i}>
                             <h3><T>{c.title}</T></h3>
@@ -196,7 +194,7 @@ export default function CaseStudy() {
             )}
 
             {hasText(cs.learnings) && (
-                <Section icon={Lightbulb} title="What I learned">
+                <Section title="What I learned">
                     <p><T>{cs.learnings}</T></p>
                 </Section>
             )}

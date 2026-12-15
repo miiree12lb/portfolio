@@ -1,6 +1,5 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { BookOpen } from "lucide-react";
 import { visibleCaseStudies } from "./caseStudies.js";
 import "./css/caseStudy.css";
 import "./css/projects.css";
@@ -16,7 +15,7 @@ export default function Projects() {
             {/* Case studies */}
             {visibleCaseStudies.length > 0 && (
                 <section className="featured-studies">
-                    <h2><BookOpen size={22} className="icon-gold" aria-hidden="true" /> Case Studies</h2>
+                    <h2>Case Studies</h2>
                     <div className="featured-grid">
                         {visibleCaseStudies.map((cs) => (
                             <Link to={`/projects/${cs.slug}`} className="featured-card" key={cs.slug}>

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { GraduationCap, Calendar, Award, BookOpen, ExternalLink, Code, Layers, ClockFading } from "lucide-react";
+import { Calendar, Award, BookOpen, ExternalLink, Layers } from "lucide-react";
 import "./css/root.css";
 import "./css/education.css";
 
@@ -219,7 +219,6 @@ export default function Education() {
             <section className="education-card">
                 <div className="card-header">
                     <div className="institution-info">
-                        <ClockFading className="icon-gold" size={28} />
                         <div>
                             <h2>TU Delft</h2>
                             <p className="degree-title">Master's Degree in Computer Science (CS)</p>
@@ -247,7 +246,7 @@ export default function Education() {
                 </div>
 
                 <div className="sub-section">
-                    <h3><BookOpen size={20} className="icon-gold" /> Core Courses</h3>
+                    <h3>Core Courses</h3>
                     <div className="grid-cards">
                         <div className="info-box">
                             <h4>Software Architecture</h4>
@@ -278,7 +277,7 @@ export default function Education() {
                 </div>
 
                 <div className="sub-section">
-                    <h3><Layers size={20} className="icon-gold" /> Specialisation Themes</h3>
+                    <h3>Specialisation Themes</h3>
                     <div className="grid-cards">
                         <div className="info-box">
                             <h4>Machine Learning Applications Engineering</h4>
@@ -308,7 +307,6 @@ export default function Education() {
             <section className="education-card">
                 <div className="card-header">
                     <div className="institution-info">
-                        <GraduationCap className="icon-gold" size={28} />
                         <div>
                             <h2>University of Twente</h2>
                             <p className="degree-title">Bachelor's Degree in Technical Computer Science (TCS)</p>
@@ -341,7 +339,7 @@ export default function Education() {
 
                 {/* Minors & Electives Sub-Grid */}
                 <div className="sub-section">
-                    <h3><BookOpen size={20} className="icon-gold" /> Minors & Electives</h3>
+                    <h3>Minors & Electives</h3>
                     <div className="grid-cards">
                         
                         <div className="info-box">
@@ -375,7 +373,7 @@ export default function Education() {
 
                 {/* Graduation Projects */}
                 <div className="sub-section">
-                    <h3><Code size={20} className="icon-gold" /> Graduation Projects</h3>
+                    <h3>Graduation Projects</h3>
                     <div className="grid-cards">
                         
                         <div className="project-box">
@@ -397,7 +395,6 @@ export default function Education() {
             <section className="education-card">
                 <div className="card-header">
                     <div className="institution-info">
-                        <GraduationCap className="icon-gold" size={28} />
                         <div>
                             <h2>Aula Escola Europea</h2>
                             <p className="degree-title">High School & International Baccalaureate</p>

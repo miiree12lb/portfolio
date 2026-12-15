@@ -1,5 +1,5 @@
 import React from "react";
-import { Play, Code, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import "./css/resources.css";
 
 export default function ResourcesSection() {
@@ -28,7 +28,6 @@ export default function ResourcesSection() {
                 {/* Bloc 1: YouTube Channels */}
                 <div id="youtube" className="content-card">
                     <div className="card-header">
-                        <Play className="card-icon" size={24} />
                         <h3>YouTube Channels</h3>
                     </div>
                     <div className="resource-list">
@@ -53,7 +52,6 @@ export default function ResourcesSection() {
                 {/* Bloc 2: Web / Coding Courses */}
                 <div id="code" className="content-card">
                     <div className="card-header">
-                        <Code className="card-icon" size={24} />
                         <h3>Learn How to Code</h3>
                     </div>
                     <div className="resource-list">

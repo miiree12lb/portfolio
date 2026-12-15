@@ -1,13 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { 
-    Award, 
-    Microscope, 
-    ExternalLink, 
-    Calendar, 
-    Compass, 
-    FlaskConical 
-} from "lucide-react";
+import { ExternalLink, Calendar, Compass } from "lucide-react";
 import { BlockMath, InlineMath } from "./Math.jsx";
 
 import Popup from "./PopupInterface.jsx";
@@ -160,7 +153,6 @@ export default function Achievements() {
             <section className="achievement-card">
                 <div className="card-header">
                     <div className="title-group">
-                        <Microscope className="icon-gold" size={26} />
                         <div>
                             <h2>Youth and Science (Joves i Ciència)</h2>
                             <p className="subtitle">La Pedrera Foundation • 3-Year Research Program</p>
@@ -215,7 +207,6 @@ export default function Achievements() {
             <section className="achievement-card">
                 <div className="card-header">
                     <div className="title-group">
-                        <Award className="icon-gold" size={26} />
                         <div>
                             <h2>OIFem (Olimpíada Informàtica Femenina)</h2>
                             <p className="subtitle">Competitive Programming Olympiad</p>
@@ -237,7 +228,6 @@ export default function Achievements() {
             <section className="achievement-card">
                 <div className="card-header">
                     <div className="title-group">
-                        <FlaskConical className="icon-gold" size={26} />
                         <div>
                             <h2>Fisidabo Hypatia</h2>
                             <p className="subtitle">Applied Physics Experiment at Tibidabo Amusement Park</p>

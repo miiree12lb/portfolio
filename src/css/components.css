@@ -307,3 +307,285 @@
     letter-spacing: -0.03em;
     color: var(--text-color);
 }
+
+/* ---------- Open sections: Education, Experience and Achievements ----------
+   One level of boxes only. Each institution or organisation is an open section with a
+   large name and a gold line above it; the boxes inside it are the only frames. */
+#route .exp-entry,
+#route .education-card,
+#route .achievement-card {
+    background: none;
+    border: 0;
+    border-top: 1px solid rgba(148, 105, 45, 0.5);
+    border-radius: 0;
+    padding: 32px 0 8px;
+}
+
+#route :is(.education-card, .achievement-card) .card-header {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+#route .education-card .sub-section {
+    border-top: 0;
+    padding-top: 4px;
+}
+
+#route .institution-info h2,
+#route .title-group h2,
+#route .exp-org h2 {
+    font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text-color);
+}
+
+/* Inner boxes now sit on the page itself, so they take the panel colour */
+#route .info-box,
+#route .project-box,
+#route .overview-card,
+#route .overview-item {
+    background-color: var(--panel-bg);
+}
+
+/* Spacing between and inside the open sections comes from one place: the section's own
+   padding. The pages add no extra gap, and headings inside a section add no top margin. */
+#route :is(.education-page, .achievements-page, .experience-page),
+#route .exp-list {
+    gap: 0;
+}
+
+#route :is(.education-header, .achievements-header, .experience-header) {
+    margin-bottom: 24px;
+}
+
+#route .exp-entry,
+#route .education-card,
+#route .achievement-card {
+    padding: 28px 0 36px;
+}
+
+#route :is(.education-card, .achievement-card) {
+    gap: 20px;
+}
+
+#route :is(.education-card, .achievement-card) h3 {
+    margin-top: 0;
+}
+
+#route .education-card .sub-section h3 {
+    margin-bottom: 12px;
+}
+
+#route .exp-earlier {
+    padding-top: 28px;
+    border-top: 1px solid rgba(148, 105, 45, 0.5);
+}
+
+/* ---------- Two columns on wide screens (CV layout) ----------
+   Left: the institution or organisation, its subtitle and dates, staying in view while
+   its section scrolls. Right: everything else, at a comfortable line length.
+   Below 901px everything stacks, as before. */
+@media (min-width: 901px) {
+    #route :is(.education-card, .achievement-card, .exp-entry, .exp-earlier) {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        column-gap: 48px;
+        row-gap: 0; /* the left column spans many rows, so spacing comes from margins */
+        align-items: start;
+    }
+
+    #route :is(.education-card, .achievement-card, .exp-entry, .exp-earlier) > * {
+        grid-column: 2;
+        min-width: 0;
+        margin-top: 0;
+        margin-bottom: 20px;
+    }
+
+    #route :is(.education-card, .achievement-card, .exp-entry, .exp-earlier) > :last-child {
+        margin-bottom: 0;
+    }
+
+    #route :is(.education-card, .achievement-card) > .card-header,
+    #route .exp-entry > .exp-org,
+    #route .exp-earlier > h2 {
+        grid-column: 1;
+        grid-row: 1 / span 20;
+        position: sticky;
+        top: 120px; /* clear of the navigation bar */
+        margin-bottom: 0;
+    }
+
+    #route :is(.education-card, .achievement-card) > .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    #route :is(.education-card, .achievement-card) .title-group,
+    #route .education-card .institution-info {
+        align-items: flex-start;
+    }
+
+    #route .institution-info h2,
+    #route .title-group h2,
+    #route .exp-org h2 {
+        font-size: 1.6rem;
+    }
+
+    #route .institution-info p,
+    #route .title-group .subtitle,
+    #route .exp-org p {
+        margin-top: 6px;
+        line-height: 1.4;
+    }
+
+    /* The overview text gets the full content column; its key facts sit in a row below */
+    #route .education-card .details-container:not(.full-width) {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    #route .education-card .details-container:not(.full-width) > .summary-pills {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-self: auto;
+    }
+
+    /* Boxes go two per row; a lone last box spans the row instead of leaving a gap */
+    #route :is(.education-card, .achievement-card) :is(.grid-cards, .overview-cards-grid) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #route :is(.education-card, .achievement-card) :is(.grid-cards, .overview-cards-grid) > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    /* Running text can fill the content column */
+    #route :is(.education-card, .achievement-card, .exp-entry, .exp-earlier) :is(p, li) {
+        max-width: none;
+    }
+}
+
+/* ---------- Interests: the same open sections as the other pages ---------- */
+#route .interests-page {
+    gap: 0;
+    margin-bottom: 0;
+}
+
+#route .interests-header {
+    margin-bottom: 24px;
+}
+
+#route :is(.travel-section, .resources-section, .quotes-section) {
+    border-top: 1px solid rgba(148, 105, 45, 0.5);
+    padding: 28px 0 36px;
+}
+
+#route :is(.travel-section, .resources-section, .quotes-section) > h2 {
+    margin: 0 0 20px;
+    font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+/* The globe floats on the page, without a frame */
+#route .globe-wrapper {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+}
+
+/* Resource lists: a title and its links, no outer card around them */
+#route .content-card {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+#route .content-card .card-header {
+    margin-bottom: 12px;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+#route .content-card .card-header h3 {
+    font-size: 1.1rem;
+    color: var(--text-color);
+}
+
+#route .resource-item {
+    background-color: var(--panel-bg);
+}
+
+#route .quotes-carousel-container {
+    margin: 0;
+}
+
+@media (min-width: 901px) {
+    #route :is(.travel-section, .resources-section, .quotes-section) {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        column-gap: 48px;
+        align-items: start;
+    }
+
+    #route :is(.travel-section, .resources-section, .quotes-section) > * {
+        grid-column: 2;
+        min-width: 0;
+    }
+
+    #route :is(.travel-section, .resources-section, .quotes-section) > h2 {
+        grid-column: 1;
+        grid-row: 1 / span 4;
+        position: sticky;
+        top: 120px;
+        margin: 0;
+        font-size: 1.6rem;
+    }
+}
+
+/* Interests, wide screens: the visited-countries list sits open beside the globe,
+   under the section title, in two short columns */
+@media (min-width: 901px) {
+    #route .travel-section > h2 {
+        grid-row: 1;
+        position: static;
+    }
+
+    #route .travel-section > .globe-wrapper {
+        grid-row: 1 / span 2;
+    }
+
+    #route .travel-section > .globe-list {
+        grid-column: 1;
+        grid-row: 2;
+        margin-top: 16px;
+    }
+
+    #route .travel-section .globe-list summary {
+        font-size: 0.9rem;
+    }
+
+    #route .travel-section .globe-list ul {
+        columns: 2;
+        column-gap: 16px;
+        list-style: none;
+        padding: 0;
+        margin-top: 10px;
+        font-size: 0.85rem;
+        line-height: 1.7;
+        color: var(--text-muted);
+    }
+
+    #route .travel-section .globe-list li {
+        break-inside: avoid;
+        white-space: nowrap; /* keeps "United Kingdom" on one line */
+    }
+}

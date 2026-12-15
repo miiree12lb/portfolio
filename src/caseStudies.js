@@ -11,7 +11,7 @@ const caseStudies = [
         published: true,
         title: "Cleaning Scheduler",
         tagline: "A web app for shared houses that rotates cleaning tasks fairly every week, with house rules and a history of who did what.",
-        period: "Nov – Dec 2026",
+        period: "Nov – Dec 2026, used by a real shared house",
         role: "Designer & full-stack developer",
         team: "Solo project",
         stack: ["TypeScript", "React", "Vite", "Hono", "Cloudflare Workers", "Cloudflare D1", "Vitest"],
@@ -66,10 +66,6 @@ const caseStudies = [
                 title: "Requests that arrive twice",
                 text: "Opening an invite link can send the join request twice, for example on a double click or a retry. Joining is written so that a duplicate request does nothing instead of failing or creating a second membership.",
             },
-        ],
-
-        results: [
-            { value: "Used", label: "by a real shared house, November – December 2026" },
         ],
 
         learnings: "This was the first project where I applied what MenuMentor taught me: the scheduling logic is a pure function with tests, and every query uses bound parameters. Writing decisions down before coding made the edge cases visible early. The catch is that the document has to evolve with the code, and some entries, like sign-in, are already behind it.",

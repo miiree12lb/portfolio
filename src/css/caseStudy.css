@@ -43,12 +43,7 @@
     border-bottom: 1px solid rgba(148, 105, 45, 0.25);
 }
 .cs-meta dt {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: 0.85rem;
     color: var(--text-muted, #a1a1aa);
 }
 .cs-meta dd { margin: 4px 0 0; font-weight: 500; }

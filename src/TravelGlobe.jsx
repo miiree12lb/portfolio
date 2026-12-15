@@ -6,6 +6,8 @@ import "./css/travelGlobe.css";
 
 export default function TravelGlobe({ theme = "dark" }) {
     const globeRef = useRef();
+    const wrapperRef = useRef();
+    const [size, setSize] = useState({ width: 0, height: 0 });
     const [countriesGeo, setCountriesGeo] = useState({ features: [] });
     const [selectedCountry, setSelectedCountry] = useState(null);
     const isDesktop = useMediaQuery({ query: "(min-width: 531px)" });
@@ -28,6 +30,18 @@ export default function TravelGlobe({ theme = "dark" }) {
         if (properties.WB_A2) return properties.WB_A2;
         return properties.ISO_A3;
     };
+
+    // The globe draws a canvas of the given size; follow the column it sits in
+    useEffect(() => {
+        const el = wrapperRef.current;
+        if (!el || typeof ResizeObserver === "undefined") return undefined;
+        const observer = new ResizeObserver(([entry]) => {
+            const { width, height } = entry.contentRect;
+            setSize({ width: Math.round(width), height: Math.round(height) });
+        });
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, []);
 
     useEffect(() => {
         // Served from /public so visitors don't make a request to a third party
@@ -57,10 +71,13 @@ export default function TravelGlobe({ theme = "dark" }) {
                 className={`globe-wrapper ${theme}`}
                 role="img"
                 aria-label={`Interactive 3D globe with the ${visitedNames.length} countries I've visited highlighted in gold. The full list follows.`}
-                style={{ position: "relative", width: "100%", height: "500px" }}>
+                ref={wrapperRef}
+                style={{ position: "relative", width: "100%", height: isDesktop ? "420px" : "340px" }}>
                 <Globe
                     key={theme}
                     ref={globeRef}
+                    width={size.width || undefined}
+                    height={size.height || undefined}
                     globeMaterial={customGlobeMaterial} // Assignem el material del mar aquí
                     backgroundColor="rgba(0,0,0,0)" // Fons transparent per al contenidor
                     
@@ -94,8 +111,8 @@ export default function TravelGlobe({ theme = "dark" }) {
                 />
             </div>
 
-            <details className="globe-list">
-                <summary>See the list ({visitedNames.length} countries)</summary>
+            <details className="globe-list" open={isDesktop}>
+                <summary>{visitedNames.length} countries</summary>
                 <ul>
                     {visitedNames.map((name) => <li key={name}>{name}</li>)}
                 </ul>
