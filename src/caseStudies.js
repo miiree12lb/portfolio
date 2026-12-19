@@ -16,7 +16,7 @@ const caseStudies = [
         team: "Solo project",
         stack: ["TypeScript", "React", "Vite", "Hono", "Cloudflare Workers", "Cloudflare D1", "Vitest"],
         links: {
-            live: "https://cleaning-scheduler.miiree12lb.workers.dev",
+            live: "https://chores.miiree12lb.site",
             code: "https://github.com/miiree12lb/cleaning-scheduler",
         },
 
@@ -252,7 +252,7 @@ void main () {
         team: "Solo project",
         stack: ["React", "React Router", "JavaScript", "CSS", "HTML5 video", "Apache"],
         links: {
-            live: "https://miiree12lb-video-gallery.com/",
+            live: "https://videos.miiree12lb.site/",
             code: "https://github.com/miiree12lb/video-gallery",
         },
 

@@ -11,13 +11,13 @@ My personal website: who I am, case studies of projects I've built, my experienc
 | Home | Short introduction and selected work |
 | Projects | In-depth case studies: the problem, the architecture, the decisions and their trade-offs |
 | Experience | Building software, teaching, and volunteering |
-| Education | TU Delft, University of Twente, and the International Baccalaureate |
+| Education | TU Delft, University of Twente, and the Spanish and International Baccalaureate |
 | Achievements | Research programmes, olympiads and a physics experiment |
-| Interests | Visited countries on a 3D globe, quotes, and resources |
+| Interests | Visited countries on a 3D globe, resources I like, and quotes |
 
 ## Tech stack
 
-React 18 with React Router, built with Vite and deployed to GitHub Pages on a custom domain. Icons come from Lucide, maths is rendered with KaTeX, and the globe uses react-globe.gl (loaded only when the Interests page is opened). Light and dark mode follow a toggle that's remembered in the browser.
+React 18 with React Router, built with Vite and deployed to GitHub Pages on a custom domain. Icons come from Lucide, maths is rendered with KaTeX, and the globe uses react-globe.gl (loaded only when the Interests page is opened). The fonts, Bricolage Grotesque and IBM Plex Mono, are bundled with the site, so nothing is loaded from Google. Light and dark mode follow a toggle that's remembered in the browser.
 
 ## How it's organised
 
@@ -25,7 +25,7 @@ React 18 with React Router, built with Vite and deployed to GitHub Pages on a cu
 src/                 Pages and components (one file per page)
 src/caseStudies.js   Content of every case study
 src/seo.json         Title and description of every page
-src/css/             Styles, one file per page
+src/css/             Styles: components.css for what all pages share, plus one file per page
 public/              Static files: CNAME, preview image, robots.txt, 404 page
 scripts/postbuild.js Writes one HTML file per page after each build
 ```

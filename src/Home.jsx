@@ -9,7 +9,7 @@ import "./css/home.css";
 import "./css/caseStudy.css";
 
 const GITHUB_URL = "https://github.com/miiree12lb";
-const VIDEOS_URL = "https://miiree12lb-video-gallery.com/";
+const VIDEOS_URL = "https://videos.miiree12lb.site/";
 
 export default function Home() {
     const featured = visibleCaseStudies.slice(0, 3);

@@ -31,7 +31,7 @@ const experience = [
                 points: [
                     "Short videos that explain computer science: cryptography (from Caesar ciphers to HTTPS and the quantum threat), programming paradigms, and building software with AI.",
                 ],
-                link: { to: "https://miiree12lb-video-gallery.com/", label: "Watch the videos" },
+                link: { to: "https://videos.miiree12lb.site/", label: "Watch the videos" },
             },
         ],
     },
