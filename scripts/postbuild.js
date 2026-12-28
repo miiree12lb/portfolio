@@ -30,6 +30,13 @@ function setMeta(html, attr, key, value) {
     return re.test(html) ? html.replace(re, tag) : html.replace("</head>", `${tag}</head>`);
 }
 
+// Every page has its own preview image in public/og/ (the home page keeps public/og-image.jpg)
+function previewImage(route) {
+    if (route === "/") return `${SITE}/og-image.jpg`;
+    const file = path.join(__dirname, "..", "public", "og", `${route.slice(1)}.jpg`);
+    return fs.existsSync(file) ? `${SITE}/og${route}.jpg` : `${SITE}/og-image.jpg`;
+}
+
 function render(template, route, { title, description }) {
     const url = SITE + (route === "/" ? "/" : route);
     let html = template.replace(/<title>[^<]*<\/title>/, `<title>${escape(title)}</title>`);
@@ -38,6 +45,8 @@ function render(template, route, { title, description }) {
     html = setMeta(html, "property", "og:title", title);
     html = setMeta(html, "property", "og:description", description);
     html = setMeta(html, "property", "og:url", url);
+    html = setMeta(html, "property", "og:image", previewImage(route));
+    html = setMeta(html, "property", "og:image:alt", title.replace(" | ", ", "));
     return html;
 }
 
