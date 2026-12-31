@@ -11,7 +11,7 @@ const caseStudies = [
         published: true,
         title: "Cleaning Scheduler",
         tagline: "A web app for shared houses that rotates cleaning tasks fairly every week, with house rules and a history of who did what.",
-        period: "Nov – Dec 2026, used by a real shared house",
+        period: "Nov – Dec 2026, built for and used by a shared house",
         role: "Designer & full-stack developer",
         team: "Solo project",
         stack: ["TypeScript", "React", "Vite", "Hono", "Cloudflare Workers", "Cloudflare D1", "Vitest"],
