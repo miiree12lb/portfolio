@@ -1,0 +1,91 @@
+/* Motion: page transitions and the Home intro.
+   Everything here is switched off for people who ask their system for reduced motion. */
+
+/* The navigation stays put while the page under it changes */
+#nav-container { view-transition-name: site-nav; }
+.tab-bar { view-transition-name: tab-bar; }
+
+/* Project titles move from a card (or list row) into the case study page and back.
+   width: fit-content keeps the title's box the size of its text, so it scales evenly. */
+.featured-card h3,
+.project-row h3,
+.cs-hero h1 {
+    width: fit-content;
+    view-transition-class: cs-title;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root) {
+        animation: 140ms ease-in both page-out;
+    }
+    ::view-transition-new(root) {
+        animation: 280ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms both page-in;
+    }
+    ::view-transition-group(*.cs-title) {
+        animation-duration: 380ms;
+        animation-timing-function: cubic-bezier(0.3, 0.7, 0.1, 1);
+    }
+
+    @keyframes page-out {
+        to { opacity: 0; }
+    }
+    @keyframes page-in {
+        from { opacity: 0; transform: translateY(12px); }
+    }
+
+    /* Home intro, once per visit: the name rises line by line, then the rest follows,
+       and the Lyra panel arrives last, just before it starts typing. */
+    .home-intro .hero-hello,
+    .home-intro .hero-title span,
+    .home-intro .hero-tagline,
+    .home-intro .hero-details,
+    .home-intro .hero-actions,
+    .home-intro .lyra-panel,
+    .home-intro .home-featured {
+        animation: intro-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    }
+    .home-intro .hero-title span {
+        animation-name: intro-line;
+        animation-duration: 800ms;
+    }
+    .home-intro .hero-hello { animation-delay: 0ms; }
+    .home-intro .hero-title span:nth-child(1) { animation-delay: 80ms; }
+    .home-intro .hero-title span:nth-child(2) { animation-delay: 190ms; }
+    .home-intro .hero-tagline { animation-delay: 380ms; }
+    .home-intro .hero-details { animation-delay: 480ms; }
+    .home-intro .hero-actions { animation-delay: 560ms; }
+    .home-intro .lyra-panel { animation-delay: 640ms; animation-name: intro-panel; }
+    .home-intro .home-featured { animation-delay: 760ms; }
+
+    @keyframes intro-rise {
+        from { opacity: 0; transform: translateY(14px); }
+    }
+    @keyframes intro-line {
+        from { opacity: 0; transform: translateY(0.45em); clip-path: inset(0 0 100% 0); }
+        to { clip-path: inset(0 0 -0.2em 0); }
+    }
+    @keyframes intro-panel {
+        from { opacity: 0; transform: translateY(18px) scale(0.985); }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+/* Scroll: blocks fade in gradually as they come up the screen and fade out as they slide
+   under the navigation bar, following the scroll (src/scrollReveal.js sets their opacity).
+   What's on screen when a page opens rises in once with this animation. */
+@media (prefers-reduced-motion: no-preference) {
+    .reveal-intro { animation: reveal-intro 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+    @keyframes reveal-intro {
+        from { opacity: 0; transform: translateY(48px) scale(0.88); }
+    }
+
+    /* Browsers without page transitions: the new page fades in */
+    #route.page-enter { animation: page-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+}

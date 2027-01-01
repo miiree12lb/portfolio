@@ -1,6 +1,7 @@
-import React, { useState, useEffect, lazy, Suspense } from "react";
+import React, { useState, useEffect, lazy, Suspense, createContext, useContext } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet, ScrollRestoration, useLocation } from "react-router-dom";
+import useScrollReveal from "./scrollReveal.js";
 
 import Home from "./Home.jsx";
 import Experience from "./Experience.jsx";
@@ -8,7 +9,6 @@ import Education from "./Education.jsx";
 import Achievements from "./Achievements.jsx";
 import Navbar from "./Navbar.jsx";
 import Projects from "./Projects.jsx";
-import ScrollToTop from "./ScrollToTop.jsx";
 import Footer from "./Footer.jsx";
 import Privacy from "./Privacy.jsx";
 import CaseStudy from "./CaseStudy.jsx";
@@ -24,62 +24,89 @@ import "@fontsource/ibm-plex-mono/400-italic.css"; // code comments
 import "./css/theme.css";
 import "./css/root.css";
 import "./css/components.css";
+import "./css/motion.css";
 
-function Root() {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("theme") || "dark";
-  });
+// Theme lives above the router, so the router is created only once.
+const ThemeContext = createContext({ theme: "dark", toggleTheme: () => {} });
 
+function Layout() {
+  const { theme, toggleTheme } = useContext(ThemeContext);
+  const { pathname } = useLocation();
+  useScrollReveal(pathname);
+
+  // Browsers without page transitions still get a short fade when the page changes
   useEffect(() => {
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark-mode");
-      document.documentElement.classList.remove("light-mode");
-    } else {
-      document.documentElement.classList.add("light-mode");
-      document.documentElement.classList.remove("dark-mode");
-    }
-
-    document.documentElement.setAttribute("data-theme", theme);
-
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prevTheme) => (prevTheme === "light" ? "dark" : "light"));
-  };
-
+    if (document.startViewTransition) return;
+    const route = document.getElementById("route");
+    if (!route) return;
+    route.classList.remove("page-enter");
+    void route.offsetWidth; // restart the animation
+    route.classList.add("page-enter");
+  }, [pathname]);
   return (
-    <BrowserRouter>
-      <ScrollToTop />
+    <>
+      {/* Positions are remembered per page, so opening another page never reuses this one's */}
+      <ScrollRestoration getKey={(location) => location.pathname} />
       <PageTitle />
       <Navbar theme={theme} toggleTheme={toggleTheme} />
 
       <div id="view">
         <div id="route">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/experience" element={<Experience />} />
-            <Route path="/education" element={<Education />} />
-            <Route path="/achievements" element={<Achievements />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/projects/:slug" element={<CaseStudy />} />
-            <Route
-              path="/interests"
-              element={
-                <Suspense fallback={null}>
-                  <Interests theme={theme} />
-                </Suspense>
-              }
-            />
-            <Route path="/privacy" element={<Privacy />} />
-          </Routes>
+          <Outlet />
         </div>
 
         <div id="footer">
           <Footer theme={theme} toggleTheme={toggleTheme} />
         </div>
       </div>
-    </BrowserRouter>
+    </>
+  );
+}
+
+function InterestsPage() {
+  const { theme } = useContext(ThemeContext);
+  return (
+    <Suspense fallback={null}>
+      <Interests theme={theme} />
+    </Suspense>
+  );
+}
+
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: "/", element: <Home /> },
+      { path: "/experience", element: <Experience /> },
+      { path: "/education", element: <Education /> },
+      { path: "/achievements", element: <Achievements /> },
+      { path: "/projects", element: <Projects /> },
+      { path: "/projects/:slug", element: <CaseStudy /> },
+      { path: "/interests", element: <InterestsPage /> },
+      { path: "/privacy", element: <Privacy /> },
+    ],
+  },
+]);
+
+function Root() {
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem("theme") || "dark"; } catch (e) { return "dark"; }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("dark-mode", theme === "dark");
+    root.classList.toggle("light-mode", theme === "light");
+    root.setAttribute("data-theme", theme);
+    try { localStorage.setItem("theme", theme); } catch (e) { /* storage unavailable */ }
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((t) => (t === "light" ? "dark" : "light"));
+
+  return (
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+      <RouterProvider router={router} />
+    </ThemeContext.Provider>
   );
 }
 

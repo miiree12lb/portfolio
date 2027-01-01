@@ -30,8 +30,11 @@ jobs:
 
       - run: npm ci
 
-      # Also runs scripts/postbuild.js (per-page HTML files and sitemap)
+      # Also runs scripts/fetch-activity.js (latest GitHub repositories, before the build)
+      # and scripts/postbuild.js (per-page HTML files and sitemap, after it)
       - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: actions/configure-pages@v5
 

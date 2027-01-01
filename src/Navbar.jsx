@@ -29,7 +29,7 @@ export default function Navbar({ theme, toggleTheme }) {
             <>
                 <header id="nav-container" className="phone-top">
                     <div id="nav">
-                        <Link to="/" className="phone-identity">
+                        <Link viewTransition to="/" className="phone-identity">
                             <img src={mireia} width="36" height="36" alt="" />
                             <span>Mireia Lopez Bruch</span>
                         </Link>
@@ -39,7 +39,7 @@ export default function Navbar({ theme, toggleTheme }) {
 
                 <nav className="tab-bar" aria-label="Main">
                     {navItems.map(({ path, name, short, Icon }) => (
-                        <NavLink key={path} to={path} end={path === "/"} className={linkClass} aria-label={name}>
+                        <NavLink viewTransition key={path} to={path} end={path === "/"} className={linkClass} aria-label={name}>
                             <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
                             <span aria-hidden="true">{short}</span>
                         </NavLink>
@@ -67,7 +67,7 @@ export default function Navbar({ theme, toggleTheme }) {
 
                 <nav id="links" aria-label="Main">
                     {navItems.map(({ path, name }) => (
-                        <NavLink key={path} to={path} end={path === "/"} className={linkClass}>
+                        <NavLink viewTransition key={path} to={path} end={path === "/"} className={linkClass}>
                             <span>{name}</span>
                         </NavLink>
                     ))}

@@ -171,3 +171,136 @@
         max-width: 60%; /* Evita que el desplegable ocupi massa espai si el text de la label és llarg */
     }
 }
+/* ---------- Case studies: technology filter, list and preview ---------- */
+.project-index h2 { margin: 0 0 14px; }
+
+.tech-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#route .tech-chip {
+    font: inherit;
+    font-size: 0.82rem;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-color);
+    border: 1px solid rgba(148, 105, 45, 0.45);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+#route .tech-chip:hover { border-color: var(--hover-color); color: var(--hover-color); }
+#route .tech-chip[aria-pressed="true"] {
+    background: var(--hover-fill);
+    border-color: var(--hover-fill);
+    color: var(--on-hover);
+}
+#route .tech-chip:focus-visible,
+#route .tech-clear:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
+
+#route .tech-filter-status {
+    margin: 12px 0 22px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    min-height: 1.5em;
+}
+#route .tech-clear {
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--gold-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+#route .tech-clear:hover { color: var(--hover-color); }
+
+/* Cards: a year beside the title, and cards that don't use the chosen technology fade back */
+.card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+.project-years {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+#route .featured-card { transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.2s ease; }
+#route .featured-card.is-dimmed { opacity: 0.35; }
+#route .featured-card.is-dimmed:hover { opacity: 0.7; }
+.cs-stack li { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+#route .cs-stack li.is-match {
+    background: var(--hover-fill);
+    border-color: var(--hover-fill);
+    color: var(--on-hover);
+}
+
+/* Phones: the technologies scroll sideways in one row instead of filling the screen */
+@media (max-width: 600px) {
+    .tech-filter {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+        margin-inline: -4px;
+        padding: 4px;
+        mask-image: linear-gradient(to right, #000 85%, transparent);
+    }
+    .tech-filter::-webkit-scrollbar { display: none; }
+    #route .tech-chip { flex: none; scroll-snap-align: start; }
+}
+
+/* Lately on GitHub: my latest repositories, fetched when the site is built */
+.activity-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+    .activity-list { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+}
+#route .activity-item {
+    max-width: none;
+    padding: 18px 0;
+    border-top: 1px solid rgba(148, 105, 45, 0.35);
+}
+.activity-name {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--text-color);
+    text-decoration: none;
+}
+.activity-name:hover { color: var(--hover-color); }
+.activity-name:focus-visible,
+.activity-cs:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; border-radius: 4px; }
+#route .activity-desc { margin: 6px 0 8px; color: var(--text-muted); font-size: 0.95rem; }
+#route .activity-meta {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+.activity-lang::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+}
+.activity-cs { color: var(--gold-text); font-weight: 600; text-decoration: none; }
+.activity-cs:hover { color: var(--hover-color); }
+.projects-page .home-activity { margin-top: 24px; }

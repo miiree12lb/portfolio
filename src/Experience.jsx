@@ -76,7 +76,7 @@ function RoleLink({ link }) {
     if (!link) return null;
     if (link.internal) {
         return (
-            <Link to={link.to} className="exp-link">
+            <Link viewTransition to={link.to} className="exp-link">
                 {link.label}
             </Link>
         );

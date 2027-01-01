@@ -12,7 +12,7 @@ import "./css/footer.css";
 export default function Footer({ theme }) {
     return (
         <>
-            <Link to="/" aria-label="Home">
+            <Link viewTransition to="/" aria-label="Home">
                 <img alt="" src={logo} id="footer-logo-image" width="56" height="56" />
             </Link>
             <div className="footer-icons-text">
@@ -24,7 +24,7 @@ export default function Footer({ theme }) {
                     </div>
                 </nav>
                 <div id="footer-text">
-                    <span className="nowrap">© Mireia Lopez Bruch</span>{" "}<span className="nowrap">2024–{new Date().getFullYear()} · <Link to="/privacy" className="footer-privacy-link">Privacy</Link></span>
+                    <span className="nowrap">© Mireia Lopez Bruch</span>{" "}<span className="nowrap">2024–{new Date().getFullYear()} · <Link viewTransition to="/privacy" className="footer-privacy-link">Privacy</Link></span>
                 </div>
             </div>
         </>

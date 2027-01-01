@@ -6,6 +6,7 @@
     },
     "scripts": {
         "start": "vite",
+        "prebuild": "node scripts/fetch-activity.js",
         "build": "vite build",
         "postbuild": "node scripts/postbuild.js",
         "preview": "vite preview"

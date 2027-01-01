@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ExternalLink, Code2, FileText } from "lucide-react";
 import { getCaseStudy, isDev } from "./caseStudies.js";
 import LyraSample from "./LyraSample.jsx";
+import { titleTransition } from "./motion.js";
 import "./css/caseStudy.css";
 
 const hasText = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v && String(v).trim()));
@@ -38,7 +39,7 @@ function BackLink() {
     };
 
     return (
-        <Link to="/projects" className="cs-back" onClick={handleClick}>
+        <Link viewTransition to="/projects" className="cs-back" onClick={handleClick}>
             <ArrowLeft size={16} /> {cameFromSite ? "Back" : "All projects"}
         </Link>
     );
@@ -52,7 +53,6 @@ export default function CaseStudy() {
     const [showStickyTitle, setShowStickyTitle] = useState(false);
     const [stickyTop, setStickyTop] = useState(100);
 
-    useEffect(() => { window.scrollTo(0, 0); }, [slug]);
 
     // Sit the sticky bar just below the fixed navbar, whatever its height on this screen.
     useEffect(() => {
@@ -97,7 +97,7 @@ export default function CaseStudy() {
 
             <header className="cs-hero">
                 {!cs.published && <span className="cs-draft">Draft · only visible locally</span>}
-                <h1 ref={titleRef}>{cs.title}</h1>
+                <h1 ref={titleRef} style={titleTransition(cs.slug)}>{cs.title}</h1>
                 {hasText(cs.tagline) && <p className="cs-tagline"><T>{cs.tagline}</T></p>}
 
                 <dl className="cs-meta">

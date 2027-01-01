@@ -1,0 +1,33 @@
+{
+  "fetchedAt": "2026-12-31T19:19:46.000Z",
+  "repos": [
+    {
+      "name": "portfolio",
+      "description": "My personal portfolio: projects, case studies, education and experience. React, deployed on GitHub Pages.",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-31T14:52:38Z",
+      "url": "https://github.com/miiree12lb/portfolio"
+    },
+    {
+      "name": "video-gallery",
+      "description": "Streaming-style site for the videos I make, including short explainers on cryptography and programming paradigms. React.",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-31T13:53:56Z",
+      "url": "https://github.com/miiree12lb/video-gallery"
+    },
+    {
+      "name": "MenuMentor",
+      "description": "Desktop app that plans a week of meals within your calorie range and builds the shopping list. Java, Swing, SQLite.",
+      "language": "Java",
+      "pushedAt": "2026-12-30T18:42:26Z",
+      "url": "https://github.com/miiree12lb/MenuMentor"
+    },
+    {
+      "name": "cleaning-scheduler",
+      "description": "Chore rotation app for shared houses: tasks rotate fairly every Monday, housemates tick off what they did, and house rules live in one place. React + Hono on Cloudflare Workers and D1.",
+      "language": "TypeScript",
+      "pushedAt": "2026-12-19T07:38:30Z",
+      "url": "https://github.com/miiree12lb/cleaning-scheduler"
+    }
+  ]
+}

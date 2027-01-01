@@ -454,13 +454,9 @@
         justify-self: auto;
     }
 
-    /* Boxes go two per row; a lone last box spans the row instead of leaving a gap */
+    /* Boxes go two per row, all the same width (a lone last box keeps its size, so it doesn't look more important) */
     #route :is(.education-card, .achievement-card) :is(.grid-cards, .overview-cards-grid) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    #route :is(.education-card, .achievement-card) :is(.grid-cards, .overview-cards-grid) > :last-child:nth-child(odd) {
-        grid-column: 1 / -1;
     }
 
     /* Running text can fill the content column */

@@ -157,7 +157,7 @@ export default function LyraHero() {
         <figure ref={panelRef} className={`lyra-panel${animate ? " lyra-animate" : ""}${animate && typed === 0 ? " is-waiting" : ""}`}>
             <div className="lyra-bar">
                 <span className="lyra-file">main.lyra</span>
-                <Link to="/projects/lyra" className="lyra-about">
+                <Link viewTransition to="/projects/lyra" className="lyra-about">
                     What's Lyra?
                 </Link>
             </div>
