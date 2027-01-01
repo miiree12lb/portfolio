@@ -7,6 +7,7 @@ const BOXES = [
     ".cs-decision", ".cs-challenge", ".cs-results > li", ".activity-item", ".quotes-card",
     ".lyra-panel", ".cs-stack", ".summary-pills", ".cs-links", ".cs-meta", ".globe-list",
     ".exp-link", ".card-cta", ".tech-filter", ".globe-wrapper", ".date-badge", ".year-badge", "table", "dl", "figure",
+    ".hero-actions", ".home-featured-all", ".back-link",
 ];
 const TEXT = ["h1", "h2", "h3", "h4", "p", "li"];
 const SKIP = [...BOXES, ".cs-sticky", ".popup-overlay"].map((s) => `${s} *`).join(", ");
@@ -16,6 +17,11 @@ const FADE = 200; // pixels over which a block comes in from the bottom
 const LEAVE = 110; // pixels over which it goes out, finishing as it reaches the navigation bar
 const LEAVE_PHONE = 45; // the same on phones, where the screen is short and the bar is close
 const RISE = 56; // how far it travels up while coming in
+// Phones: the screen is short, so blocks come in over less distance and move less,
+// and the space above the tab bar is never left empty
+const FADE_PHONE = 110;
+const RISE_PHONE = 18;
+const SMALL_IN_PHONE = 0.95;
 const SINK = 16; // how far it drifts up while going out at the top
 const SMALL_IN = 0.86; // size it starts at when coming in
 const SMALL_OUT = 0.86; // size it shrinks to when going out (the same as coming in)
@@ -36,6 +42,9 @@ export default function useScrollReveal(pathname) {
 
         let blocks = [];
         let leaveBy = LEAVE;
+        let fadeBy = FADE;
+        let riseBy = RISE;
+        let smallIn = SMALL_IN;
         let top = 0;
         let bottom = window.innerHeight;
 
@@ -47,8 +56,13 @@ export default function useScrollReveal(pathname) {
             const tabsTop = tabs ? tabs.getBoundingClientRect().top : window.innerHeight;
             bottom = Math.min(window.innerHeight, tabsTop > 0 ? tabsTop : window.innerHeight);
             leaveBy = tabs ? LEAVE_PHONE : LEAVE;
+            fadeBy = tabs ? FADE_PHONE : FADE;
+            riseBy = tabs ? RISE_PHONE : RISE;
+            smallIn = tabs ? SMALL_IN_PHONE : SMALL_IN;
         };
 
+        // How far along each block already was when the page opened (so it isn't left half faded)
+        const headStart = new WeakMap();
         // What each block currently has applied, to work out where it really sits
         const applied = new WeakMap();
         // Side titles that stay in place while their section scrolls (position: sticky)
@@ -62,11 +76,13 @@ export default function useScrollReveal(pathname) {
                 // Its position without our own movement, so the effect doesn't feed on itself
                 const r = el.getBoundingClientRect();
                 const a = applied.get(el) || { y: 0, s: 1 };
-                const height = r.height / a.s;
-                const realTop = r.top - a.y - (height * (1 - a.s)) / 2;
+                // Blocks scale from their top edge (see .reveal in motion.css), so only the move counts
+                const realTop = r.top - a.y;
 
                 // The same distance for every block, small or big, so short titles don't pop in
-                const enter = clamp(Math.max((bottom - realTop) / FADE, 1 - left / FADE));
+                // Blocks that were on screen when the page opened count as already in
+                const head = headStart.get(el) || 0;
+                const enter = clamp(Math.max((bottom - realTop) / fadeBy + head, 1 - left / fadeBy));
                 let leave;
                 const sticky = stickyOf.get(el);
                 if (sticky) {
@@ -74,7 +90,9 @@ export default function useScrollReveal(pathname) {
                     const stuckAt = parseFloat(getComputedStyle(sticky).top) || top;
                     // It fades and shrinks while pushed up from where it sticks until half of it is under the bar
                     const room = Math.max(stuckAt - top + sticky.offsetHeight * 0.5, 1);
-                    const pushed = Math.max(0, stuckAt - sticky.getBoundingClientRect().top);
+                    // A sticky block itself moves with our effect, so use its real position
+                    const stickyTop = sticky === el ? realTop : sticky.getBoundingClientRect().top;
+                    const pushed = Math.max(0, stuckAt - stickyTop);
                     leave = clamp(Math.max(1 - pushed / room, 1 - scrolled / leaveBy));
                 } else {
                     leave = clamp(Math.max((realTop - top) / leaveBy, 1 - scrolled / leaveBy));
@@ -84,15 +102,15 @@ export default function useScrollReveal(pathname) {
                 el.style.opacity = shown === 1 ? "" : String(shown);
                 // Ease the movement so it slows down as it arrives
                 const e = 1 - (1 - enter) ** 3;
-                const y = shown === 1 ? 0 : (1 - e) * RISE - (1 - leave) * SINK;
-                const scale = shown === 1 ? 1 : (SMALL_IN + (1 - SMALL_IN) * e) * (SMALL_OUT + (1 - SMALL_OUT) * leave);
+                const y = shown === 1 ? 0 : (1 - e) * riseBy - (1 - leave) * SINK;
+                const scale = shown === 1 ? 1 : (smallIn + (1 - smallIn) * e) * (SMALL_OUT + (1 - SMALL_OUT) * leave);
                 el.style.transform = shown === 1 ? "" : `translateY(${y.toFixed(1)}px) scale(${scale.toFixed(3)})`;
                 applied.set(el, { y, s: scale });
             }
         };
 
         const stickyParent = (el) => {
-            for (let n = el.parentElement; n && n !== route; n = n.parentElement) {
+            for (let n = el; n && n !== route; n = n.parentElement) {
                 if (getComputedStyle(n).position === "sticky") return n;
             }
             return null;
@@ -111,6 +129,9 @@ export default function useScrollReveal(pathname) {
                 const sticky = stickyParent(el);
                 if (sticky && !sticky.classList.contains("cs-sticky")) stickyOf.set(el, sticky);
                 const r = el.getBoundingClientRect();
+                if (r.bottom > top && r.top < bottom && window.scrollY < 1) {
+                    headStart.set(el, 1 - clamp((bottom - r.top) / fadeBy));
+                }
                 // The Home introduction has its own entrance, so it only joins in on scroll
                 if (r.bottom > top && r.top < bottom && !el.closest(".hero-section")) {
                     // On screen as the page opens: rise in once, one after another
