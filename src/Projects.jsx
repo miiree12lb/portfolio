@@ -5,6 +5,7 @@ import { useT, useLang, useLocalePath, LOCALES } from "./i18n.js";
 import { titleTransition } from "./motion.js";
 import { ExternalLink } from "lucide-react";
 import activity from "./activity.json";
+import { repoDescriptionsCa } from "./repoDescriptions.js";
 import "./css/caseStudy.css";
 import "./css/projects.css";
 
@@ -134,7 +135,9 @@ export default function Projects() {
                                     <a href={r.url} target="_blank" rel="noopener noreferrer" className="activity-name">
                                         {r.name}
                                     </a>
-                                    <p className="activity-desc">{r.description}</p>
+                                    <p className="activity-desc">
+                                        {t(r.description, repoDescriptionsCa[r.name] ?? r.description)}
+                                    </p>
                                     <p className="activity-meta">
                                         {r.language && <span className="activity-lang">{r.language}</span>}
                                         <span>{t("Last push", "Últim push")} <time dateTime={r.pushedAt}>{formatDate(r.pushedAt, lang)}</time></span>
