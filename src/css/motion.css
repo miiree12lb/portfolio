@@ -83,6 +83,8 @@
 @media (prefers-reduced-motion: no-preference) {
     /* Blocks grow from their top edge, so a growing block never leaves a gap above it */
     .reveal { transform-origin: 50% 0; }
+    /* The footer's pieces rise from inside it, so they never make the page taller at the end */
+    #footer { overflow: clip; overflow-clip-margin: 8px; }
     .reveal-intro { animation: reveal-intro 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
     @keyframes reveal-intro {
         from { opacity: 0; transform: translateY(48px) scale(0.88); }

@@ -12,6 +12,8 @@ const BOXES = [
 const TEXT = ["h1", "h2", "h3", "h4", "p", "li"];
 const SKIP = [...BOXES, ".cs-sticky", ".popup-overlay"].map((s) => `${s} *`).join(", ");
 const SELECTOR = `:is(${[...BOXES, ...TEXT].join(", ")}):not(${SKIP})`;
+// The footer comes in too, in three pieces: the logo, the icons and the copyright line
+const FOOTER = "#footer > a, #footer-icons, #footer-text";
 
 const FADE = 200; // pixels over which a block comes in from the bottom
 const LEAVE = 110; // pixels over which it goes out, finishing as it reaches the navigation bar
@@ -61,6 +63,8 @@ export default function useScrollReveal(pathname) {
             smallIn = tabs ? SMALL_IN_PHONE : SMALL_IN;
         };
 
+        // Footer blocks come in over the last bit of scroll instead
+        const inFooter = new WeakSet();
         // How far along each block already was when the page opened (so it isn't left half faded)
         const headStart = new WeakMap();
         // What each block currently has applied, to work out where it really sits
@@ -82,7 +86,15 @@ export default function useScrollReveal(pathname) {
                 // The same distance for every block, small or big, so short titles don't pop in
                 // Blocks that were on screen when the page opened count as already in
                 const head = headStart.get(el) || 0;
-                const enter = clamp(Math.max((bottom - realTop) / fadeBy + head, 1 - left / fadeBy));
+                let enter = clamp(Math.max((bottom - realTop) / fadeBy + head, 1 - left / fadeBy));
+                if (inFooter.has(el)) {
+                    // The footer ends the page, so there's little scroll left once it shows up:
+                    // it comes in over exactly that distance, from touching the bottom edge to the end
+                    const maxScroll = scrolled + left;
+                    const startsAt = realTop + scrolled - bottom;
+                    const span = maxScroll - startsAt;
+                    if (span > 20 && startsAt > 0) enter = clamp((scrolled - startsAt) / span);
+                }
                 let leave;
                 const sticky = stickyOf.get(el);
                 if (sticky) {
@@ -123,9 +135,12 @@ export default function useScrollReveal(pathname) {
 
         let order = 0;
         const collect = () => {
-            route.querySelectorAll(SELECTOR).forEach((el) => {
+            const footer = document.getElementById("footer");
+            const found = [...route.querySelectorAll(SELECTOR), ...(footer ? footer.querySelectorAll(FOOTER) : [])];
+            found.forEach((el) => {
                 if (el.classList.contains("reveal")) return;
                 el.classList.add("reveal");
+                if (el.closest("#footer")) inFooter.add(el);
                 const sticky = stickyParent(el);
                 if (sticky && !sticky.classList.contains("cs-sticky")) stickyOf.set(el, sticky);
                 const r = el.getBoundingClientRect();
@@ -143,7 +158,7 @@ export default function useScrollReveal(pathname) {
                     }, { once: true });
                 }
             });
-            blocks = [...route.querySelectorAll(".reveal")];
+            blocks = [...route.querySelectorAll(".reveal"), ...document.querySelectorAll("#footer .reveal")];
         };
 
         measureBars();
