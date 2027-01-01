@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
-import { visibleCaseStudies } from "./caseStudies.js";
+import { visibleCaseStudies, localizeStudy } from "./caseStudies.js";
+import { useT, useLang, useLocalePath } from "./i18n.js";
 import LyraHero from "./LyraHero.jsx";
 import portrait from "./assets/images/mireia-portrait.jpg";
 import { titleTransition } from "./motion.js";
@@ -19,7 +20,10 @@ let introPlayed = false;
 
 
 export default function Home() {
-    const featured = visibleCaseStudies.slice(0, 3);
+    const t = useT();
+    const lang = useLang();
+    const lp = useLocalePath();
+    const featured = visibleCaseStudies.slice(0, 3).map((cs) => localizeStudy(cs, lang));
     const [intro] = useState(() => !introPlayed);
     useEffect(() => { introPlayed = true; }, []);
 
@@ -31,36 +35,49 @@ export default function Home() {
                         <p className="hero-hello">
                             {/* Shown only on screens where the navigation bar leaves out the photo */}
                             <img src={portrait} alt="" className="hero-avatar" width="64" height="64" />
-                            Hi, I'm
+                            {t("Hi, I'm", "Hola, soc")}
                         </p>
                         <h1 className="hero-title">
                             <span>Mireia</span> <span>Lopez Bruch</span>
                         </h1>
 
                         <p className="hero-tagline">
-                            Developer and video creator: building software and making computer science easier to understand.
+                            {t(
+                                "Developer and video creator: building software and making computer science easier to understand.",
+                                "Desenvolupadora i creadora de vídeos: faig programari i faig la informàtica més fàcil d'entendre."
+                            )}
                         </p>
                     </div>
 
                     <div className="hero-details">
                         <p className="hero-description">
-                            Originally from Barcelona, I'm studying for an MSc in Computer Science at{" "}
-                            <strong>TU Delft</strong>, after a BSc in Technical Computer Science at the{" "}
-                            <strong>University of Twente</strong>. I build web apps that people rely on, like the website
-                            of Spain's informatics olympiad for girls and a chore scheduler for shared houses, and
-                            I make short videos that explain topics like cryptography and programming paradigms.
+                            {t(
+                                <>
+                                    Originally from Barcelona, I'm studying for an MSc in Computer Science at{" "}
+                                    <strong>TU Delft</strong>, after a BSc in Technical Computer Science at the{" "}
+                                    <strong>University of Twente</strong>. I build web apps, like the website of Spain's
+                                    informatics olympiad for girls and a chore scheduler for shared houses, and
+                                    I make short videos that explain topics like cryptography and programming paradigms.
+                                </>,
+                                <>
+                                    Soc de Barcelona i estudio un màster en Informàtica a la{" "}
+                                    <strong>TU Delft</strong>, després d'un grau en Informàtica a la{" "}
+                                    <strong>Universitat de Twente</strong>. Faig aplicacions web, com el web de l'olimpíada
+                                    informàtica femenina d'Espanya i un planificador de tasques per a pisos compartits, i faig vídeos curts que expliquen temes com la criptografia i els paradigmes de programació.
+                                </>
+                            )}
                         </p>
                     </div>
 
                     <div className="hero-actions">
-                        <Link viewTransition to="/projects" className="btn-primary">
-                            See my projects
+                        <Link viewTransition to={lp("/projects")} className="btn-primary">
+                            {t("See my projects", "Veure els meus projectes")}
                         </Link>
                         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary">
                             GitHub <ExternalLink size={16} />
                         </a>
                         <a href={VIDEOS_URL} target="_blank" rel="noopener noreferrer" className="btn-tertiary">
-                            Watch my videos <ExternalLink size={16} />
+                            {t("Watch my videos", "Veure els meus vídeos")} <ExternalLink size={16} />
                         </a>
                     </div>
 
@@ -71,21 +88,21 @@ export default function Home() {
             {featured.length > 0 && (
                 <section className="home-featured">
                     <div className="home-featured-header">
-                        <h2>Selected work</h2>
-                        <Link viewTransition to="/projects" className="home-featured-all">
-                            All projects
+                        <h2>{t("Selected work", "Projectes destacats")}</h2>
+                        <Link viewTransition to={lp("/projects")} className="home-featured-all">
+                            {t("All projects", "Tots els projectes")}
                         </Link>
                     </div>
                     <div className="featured-grid">
                         {featured.map((cs) => (
-                            <Link viewTransition to={`/projects/${cs.slug}`} className="featured-card" key={cs.slug}>
-                                {!cs.published && <span className="cs-draft">Draft</span>}
+                            <Link viewTransition to={lp(`/projects/${cs.slug}`)} className="featured-card" key={cs.slug}>
+                                {!cs.published && <span className="cs-draft">{t("Draft", "Esborrany")}</span>}
                                 <h3 style={titleTransition(cs.slug)}>{cs.title}</h3>
                                 <p>{cs.tagline}</p>
-                                <ul className="cs-stack" aria-label="Tech stack">
-                                    {cs.stack.slice(0, 4).map((t) => <li key={t}>{t}</li>)}
+                                <ul className="cs-stack" aria-label={t("Tech stack", "Tecnologies")}>
+                                    {cs.stack.slice(0, 4).map((tech) => <li key={tech}>{tech}</li>)}
                                 </ul>
-                                <span className="featured-cta">Read case study</span>
+                                <span className="featured-cta">{t("Read case study", "Llegir el cas d'estudi")}</span>
                             </Link>
                         ))}
                     </div>

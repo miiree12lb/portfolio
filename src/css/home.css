@@ -170,7 +170,8 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 16px;
+    flex-wrap: wrap; /* the link drops under the heading when both don't fit (longer Catalan labels) */
+    gap: 4px 16px;
     margin-bottom: 18px;
 }
 

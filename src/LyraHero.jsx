@@ -2,27 +2,41 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import "./css/lyraHero.css";
+import { useLang, useT, useLocalePath } from "./i18n.js";
 
 /* A short program in Lyra, the language Mireia designed and compiled to LLVM for her thesis.
    The syntax follows the Lyra grammar: `main` is void, declarations need no semicolon,
    and print's second argument says whether to end the line.
    Each line is a list of [kind, text] tokens; the kind picks the colour. */
-const PROGRAM = [
-    [["com", "// Lyra, the language from my thesis"]],
+const program = (comment, roles, bsc, oneRolePerLine = false, v = { name: "name", from: "from", roles: "roles", study: "study" }) => [
+    [["com", comment]],
     [["ty", "void"], ["sp", " "], ["fn", "main"], ["pun", "() {"]],
-    [["sp", "    "], ["ty", "string"], ["sp", " "], ["id", "name"], ["pun", " = "], ["str", "\"Mireia Lopez Bruch\""]],
-    [["sp", "    "], ["ty", "string"], ["sp", " "], ["id", "from"], ["pun", " = "], ["str", "\"Barcelona\""]],
-    [["sp", "    "], ["ty", "list"], ["pun", "<"], ["ty", "string"], ["pun", ">"], ["sp", " "], ["id", "roles"], ["pun", " = ["]],
-    [["sp", "        "], ["str", "\"developer\""], ["pun", ", "], ["str", "\"video creator\""]],
+    [["sp", "    "], ["ty", "string"], ["sp", " "], ["id", v.name], ["pun", " = "], ["str", "\"Mireia Lopez Bruch\""]],
+    [["sp", "    "], ["ty", "string"], ["sp", " "], ["id", v.from], ["pun", " = "], ["str", "\"Barcelona\""]],
+    [["sp", "    "], ["ty", "list"], ["pun", "<"], ["ty", "string"], ["pun", ">"], ["sp", " "], ["id", v.roles], ["pun", " = ["]],
+    ...(oneRolePerLine
+        ? [
+            [["sp", "        "], ["str", `"${roles[0]}"`], ["pun", ","]],
+            [["sp", "        "], ["str", `"${roles[1]}"`]],
+        ]
+        : [[["sp", "        "], ["str", `"${roles[0]}"`], ["pun", ", "], ["str", `"${roles[1]}"`]]]),
     [["sp", "    "], ["pun", "]"]],
-    [["sp", "    "], ["ty", "map"], ["pun", "<"], ["ty", "string"], ["pun", ", "], ["ty", "string"], ["pun", ">"], ["sp", " "], ["id", "study"], ["pun", " = {"]],
+    [["sp", "    "], ["ty", "map"], ["pun", "<"], ["ty", "string"], ["pun", ", "], ["ty", "string"], ["pun", ">"], ["sp", " "], ["id", v.study], ["pun", " = {"]],
     [["sp", "        "], ["str", "\"MSc\""], ["pun", ": "], ["str", "\"TU Delft\""], ["pun", ","]],
-    [["sp", "        "], ["str", "\"BSc\""], ["pun", ": "], ["str", "\"University of Twente\""]],
+    [["sp", "        "], ["str", "\"BSc\""], ["pun", ": "], ["str", `"${bsc}"`]],
     [["sp", "    "], ["pun", "}"]],
     [],
-    [["sp", "    "], ["fn", "print"], ["pun", "("], ["id", "name"], ["pun", ", "], ["num", "true"], ["pun", ")"]],
+    [["sp", "    "], ["fn", "print"], ["pun", "("], ["id", v.name], ["pun", ", "], ["num", "true"], ["pun", ")"]],
     [["pun", "}"]],
 ];
+
+// The comment, the variable names and the values follow the page's language (Lyra's keywords don't change)
+const PROGRAMS = {
+    en: program("// Lyra, the language from my thesis", ["developer", "video creator"], "University of Twente"),
+    // The Catalan roles are longer, so each gets its own line and the panel stays narrow on phones
+    ca: program("// Lyra, el llenguatge del meu TFG", ["desenvolupadora", "creadora de vídeos"], "Universitat de Twente", true,
+        { name: "nom", from: "origen", roles: "rols", study: "estudis" }),
+};
 
 const OUTPUT = "Mireia Lopez Bruch";
 
@@ -32,10 +46,9 @@ const START_PAUSE = 1200;
 /* ---------- Typing schedule ----------
    One delay per character: indentation appears at once (like an editor's auto-indent),
    other characters take 8–14 ms, and each line ends with a short pause. */
-const LINE_LENGTHS = PROGRAM.map((line) => line.reduce((n, [, text]) => n + text.length, 0));
-const TOTAL = LINE_LENGTHS.reduce((a, b) => a + b, 0);
-
-const DELAYS = (() => {
+function schedule(PROGRAM) {
+    const lineLengths = PROGRAM.map((line) => line.reduce((n, [, text]) => n + text.length, 0));
+    const total = lineLengths.reduce((a, b) => a + b, 0);
     const delays = [];
     let seed = 7;
     const jitter = () => {
@@ -50,8 +63,10 @@ const DELAYS = (() => {
         }
         if (delays.length) delays[delays.length - 1] += 60; // pause at the end of the line
     });
-    return delays;
-})();
+    return { PROGRAM, LINE_LENGTHS: lineLengths, TOTAL: total, DELAYS: delays };
+}
+
+const SCHEDULES = { en: schedule(PROGRAMS.en), ca: schedule(PROGRAMS.ca) };
 
 /* Typed when the site is opened or refreshed. Coming back to Home from another page shows it
    finished, and so does a system setting for reduced motion. */
@@ -68,6 +83,10 @@ function shouldAnimate() {
 }
 
 export default function LyraHero() {
+    const lang = useLang();
+    const t = useT();
+    const lp = useLocalePath();
+    const { PROGRAM, LINE_LENGTHS, TOTAL, DELAYS } = SCHEDULES[lang];
     const [animate] = useState(shouldAnimate);
     const [typed, setTyped] = useState(animate ? 0 : TOTAL);
     const [started, setStarted] = useState(!animate);
@@ -157,14 +176,16 @@ export default function LyraHero() {
         <figure ref={panelRef} className={`lyra-panel${animate ? " lyra-animate" : ""}${animate && typed === 0 ? " is-waiting" : ""}`}>
             <div className="lyra-bar">
                 <span className="lyra-file">main.lyra</span>
-                <Link viewTransition to="/projects/lyra" className="lyra-about">
-                    What's Lyra?
+                <Link viewTransition to={lp("/projects/lyra")} className="lyra-about">
+                    {t("What's Lyra?", "Què és Lyra?")}
                 </Link>
             </div>
 
             <figcaption className="visually-hidden">
-                A short program in Lyra, the programming language I built for my thesis. It stores my name,
-                where I'm from, my roles and where I studied, then prints my name.
+                {t(
+                    "A short program in Lyra, the programming language I built for my thesis. It stores my name, where I'm from, my roles and where I studied, then prints my name.",
+                    "Un programa curt en Lyra, el llenguatge de programació que vaig crear per al meu TFG. Desa el meu nom, d'on soc, els meus rols i on he estudiat, i després imprimeix el meu nom."
+                )}
             </figcaption>
 
             {/* A div rather than <pre><code>: some browser extensions take over code blocks and freeze the typing */}
@@ -173,7 +194,7 @@ export default function LyraHero() {
             </div>
 
             <div className={`lyra-output${done ? " is-printed" : ""}`} aria-hidden="true">
-                <span className="lyra-output-label">Output</span>
+                <span className="lyra-output-label">{t("Output", "Sortida")}</span>
                 <span className="lyra-output-text">{OUTPUT}</span>
             </div>
         </figure>

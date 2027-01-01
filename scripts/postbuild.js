@@ -30,55 +30,92 @@ function setMeta(html, attr, key, value) {
     return re.test(html) ? html.replace(re, tag) : html.replace("</head>", `${tag}</head>`);
 }
 
-// Every page has its own preview image in public/og/ (the home page keeps public/og-image.jpg)
-function previewImage(route) {
+// Every page has its own preview image in public/og/ (the English home page keeps public/og-image.jpg).
+// Catalan pages use public/og/ca/… (the Catalan home page is og/ca/home.jpg), or the English image if there's none.
+function previewImage(route, lang) {
+    const exists = (rel) => fs.existsSync(path.join(__dirname, "..", "public", rel));
+    if (lang === "ca") {
+        const rel = route === "/" ? "og/ca/home.jpg" : `og/ca${route}.jpg`;
+        if (exists(rel)) return `${SITE}/${rel}`;
+    }
     if (route === "/") return `${SITE}/og-image.jpg`;
-    const file = path.join(__dirname, "..", "public", "og", `${route.slice(1)}.jpg`);
-    return fs.existsSync(file) ? `${SITE}/og${route}.jpg` : `${SITE}/og-image.jpg`;
+    return exists(`og${route}.jpg`) ? `${SITE}/og${route}.jpg` : `${SITE}/og-image.jpg`;
 }
 
-function render(template, route, { title, description }) {
-    const url = SITE + (route === "/" ? "/" : route);
-    let html = template.replace(/<title>[^<]*<\/title>/, `<title>${escape(title)}</title>`);
+// "/projects" in Catalan → "/ca/projects"; "/" in Catalan → "/ca"
+const localPath = (route, lang) => (lang === "ca" ? (route === "/" ? "/ca" : `/ca${route}`) : route);
+const urlOf = (route, lang) => SITE + (localPath(route, lang) === "/" ? "/" : localPath(route, lang));
+
+function render(template, route, lang, { title, description }) {
+    const url = urlOf(route, lang);
+    let html = template.replace(/<html[^>]*>/, `<html lang="${lang}">`);
+    html = html.replace(/<title>[^<]*<\/title>/, `<title>${escape(title)}</title>`);
     html = html.replace(/<link[^>]*rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}">`);
+    // Tell search engines about the other language of the same page
+    html = html.replace(/<link[^>]*rel="alternate"[^>]*hreflang[^>]*>/g, "");
+    const alternates =
+        `<link rel="alternate" hreflang="en" href="${urlOf(route, "en")}">` +
+        `<link rel="alternate" hreflang="ca" href="${urlOf(route, "ca")}">` +
+        `<link rel="alternate" hreflang="x-default" href="${urlOf(route, "en")}">`;
+    html = html.replace("</head>", `${alternates}</head>`);
     html = setMeta(html, "name", "description", description);
     html = setMeta(html, "property", "og:title", title);
     html = setMeta(html, "property", "og:description", description);
     html = setMeta(html, "property", "og:url", url);
-    html = setMeta(html, "property", "og:image", previewImage(route));
+    html = setMeta(html, "property", "og:locale", lang === "ca" ? "ca_ES" : "en_GB");
+    html = setMeta(html, "property", "og:image", previewImage(route, lang));
     html = setMeta(html, "property", "og:image:alt", title.replace(" | ", ", "));
     return html;
 }
 
-const routes = { ...pages };
-for (const cs of loadCaseStudies()) {
-    routes[`/projects/${cs.slug}`] = { title: `${cs.title} | Mireia Lopez Bruch`, description: cs.tagline };
-}
+// Titles and descriptions for every page, in both languages
+const caseStudies = loadCaseStudies();
+const routesFor = (lang) => {
+    const routes = { ...pages[lang] };
+    for (const found of caseStudies) {
+        const cs = lang === "ca" && found.ca ? { ...found, ...found.ca } : found;
+        routes[`/projects/${cs.slug}`] = { title: `${cs.title} | Mireia Lopez Bruch`, description: cs.tagline };
+    }
+    return routes;
+};
 
 const template = fs.readFileSync(path.join(BUILD, "index.html"), "utf8");
+const written = [];
 
-for (const [route, meta] of Object.entries(routes)) {
-    const html = render(template, route, meta);
-    if (route === "/") {
-        fs.writeFileSync(path.join(BUILD, "index.html"), html);
-        continue;
+for (const lang of ["en", "ca"]) {
+    for (const [route, meta] of Object.entries(routesFor(lang))) {
+        const html = render(template, route, lang, meta);
+        const local = localPath(route, lang);
+        written.push(local);
+        if (local === "/") {
+            fs.writeFileSync(path.join(BUILD, "index.html"), html);
+            continue;
+        }
+        // Both /projects.html and /projects/index.html, so the URL works with or without a trailing slash.
+        const file = path.join(BUILD, local.slice(1));
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(`${file}.html`, html);
+        fs.mkdirSync(file, { recursive: true });
+        fs.writeFileSync(path.join(file, "index.html"), html);
     }
-    // Both /projects.html and /projects/index.html, so the URL works with or without a trailing slash.
-    const file = path.join(BUILD, route.slice(1));
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(`${file}.html`, html);
-    fs.mkdirSync(file, { recursive: true });
-    fs.writeFileSync(path.join(file, "index.html"), html);
 }
 
 const today = new Date().toISOString().slice(0, 10);
 const sitemap =
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    Object.keys(routes)
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+    Object.keys(pages.en)
+        .concat(caseStudies.map((cs) => `/projects/${cs.slug}`))
         .filter((route) => route !== "/privacy")
-        .map((route) => `  <url><loc>${SITE}${route === "/" ? "/" : route}</loc><lastmod>${today}</lastmod></url>`)
+        .flatMap((route) =>
+            ["en", "ca"].map(
+                (lang) =>
+                    `  <url><loc>${urlOf(route, lang)}</loc><lastmod>${today}</lastmod>` +
+                    `<xhtml:link rel="alternate" hreflang="en" href="${urlOf(route, "en")}"/>` +
+                    `<xhtml:link rel="alternate" hreflang="ca" href="${urlOf(route, "ca")}"/></url>`
+            )
+        )
         .join("\n") +
     `\n</urlset>\n`;
 fs.writeFileSync(path.join(BUILD, "sitemap.xml"), sitemap);
 
-console.log(`postbuild: wrote ${Object.keys(routes).length} pages and sitemap.xml`);
+console.log(`postbuild: wrote ${written.length} pages (English and Catalan) and sitemap.xml`);

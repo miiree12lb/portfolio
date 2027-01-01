@@ -1,30 +1,62 @@
 {
-    "/": {
-        "title": "Mireia Lopez Bruch | Developer and video creator",
-        "description": "Developer and video creator: building software and making computer science easier to understand."
+    "en": {
+        "/": {
+            "title": "Mireia Lopez Bruch | Developer and video creator",
+            "description": "Developer and video creator: building software and making computer science easier to understand."
+        },
+        "/projects": {
+            "title": "Projects | Mireia Lopez Bruch",
+            "description": "Case studies of projects I've built: the problem, the architecture and the trade-offs."
+        },
+        "/experience": {
+            "title": "Experience | Mireia Lopez Bruch",
+            "description": "Building software, teaching, and volunteering."
+        },
+        "/education": {
+            "title": "Education | Mireia Lopez Bruch",
+            "description": "MSc Computer Science at TU Delft, after a BSc in Technical Computer Science at the University of Twente."
+        },
+        "/achievements": {
+            "title": "Achievements | Mireia Lopez Bruch",
+            "description": "Scientific research programs, competitions, and physics experiments."
+        },
+        "/interests": {
+            "title": "Interests | Mireia Lopez Bruch",
+            "description": "A glimpse into my travels, resources I like, and favorite quotes."
+        },
+        "/privacy": {
+            "title": "Privacy | Mireia Lopez Bruch",
+            "description": "How this site handles your data."
+        }
     },
-    "/projects": {
-        "title": "Projects | Mireia Lopez Bruch",
-        "description": "Case studies of projects I've built: the problem, the architecture and the trade-offs."
-    },
-    "/experience": {
-        "title": "Experience | Mireia Lopez Bruch",
-        "description": "Building software, teaching, and volunteering."
-    },
-    "/education": {
-        "title": "Education | Mireia Lopez Bruch",
-        "description": "MSc Computer Science at TU Delft, after a BSc in Technical Computer Science at the University of Twente."
-    },
-    "/achievements": {
-        "title": "Achievements | Mireia Lopez Bruch",
-        "description": "Scientific research programs, competitions, and physics experiments."
-    },
-    "/interests": {
-        "title": "Interests | Mireia Lopez Bruch",
-        "description": "A glimpse into my travels, resources I like, and favorite quotes."
-    },
-    "/privacy": {
-        "title": "Privacy | Mireia Lopez Bruch",
-        "description": "How this site handles your data."
+    "ca": {
+        "/": {
+            "title": "Mireia Lopez Bruch | Desenvolupadora i creadora de vídeos",
+            "description": "Desenvolupadora i creadora de vídeos: faig programari i faig la informàtica més fàcil d'entendre."
+        },
+        "/projects": {
+            "title": "Projectes | Mireia Lopez Bruch",
+            "description": "Casos d'estudi dels projectes que he fet: el problema, l'arquitectura i els compromisos."
+        },
+        "/experience": {
+            "title": "Experiència | Mireia Lopez Bruch",
+            "description": "Fent programari, ensenyant i fent voluntariat."
+        },
+        "/education": {
+            "title": "Estudis | Mireia Lopez Bruch",
+            "description": "Màster en Informàtica a la TU Delft, després d'un grau en Informàtica a la Universitat de Twente."
+        },
+        "/achievements": {
+            "title": "Assoliments | Mireia Lopez Bruch",
+            "description": "Programes de recerca científica, competicions i experiments de física."
+        },
+        "/interests": {
+            "title": "Interessos | Mireia Lopez Bruch",
+            "description": "Una ullada als meus viatges, recursos que m'agraden i cites preferides."
+        },
+        "/privacy": {
+            "title": "Privacitat | Mireia Lopez Bruch",
+            "description": "Com tracta les teves dades aquest web."
+        }
     }
 }

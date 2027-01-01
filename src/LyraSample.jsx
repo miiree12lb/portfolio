@@ -1,5 +1,6 @@
 import React from "react";
 import { highlightLyra } from "./lyraSyntax.js";
+import { useT } from "./i18n.js";
 
 import "./css/lyraHero.css";
 
@@ -7,6 +8,7 @@ import "./css/lyraHero.css";
    the code, then exactly what it prints when compiled and run. */
 export default function LyraSample({ file, code, output, caption }) {
     const lines = highlightLyra(code);
+    const t = useT();
 
     return (
         <figure className="lyra-panel lyra-static">
@@ -15,7 +17,7 @@ export default function LyraSample({ file, code, output, caption }) {
             </div>
 
             {/* A div rather than <pre><code>: some browser extensions take over code blocks */}
-            <div className="lyra-src" role="region" aria-label={`${file} source code`} tabIndex={0}>
+            <div className="lyra-src" role="region" aria-label={t(`${file} source code`, `Codi font de ${file}`)} tabIndex={0}>
                 {lines.map((line, i) => (
                     <span className="lyra-line" key={i}>
                         {line.length === 0
@@ -26,7 +28,7 @@ export default function LyraSample({ file, code, output, caption }) {
             </div>
 
             <div className="lyra-output lyra-output-block">
-                <span className="lyra-output-label">Output</span>
+                <span className="lyra-output-label">{t("Output", "Sortida")}</span>
                 <span className="lyra-output-text">
                     {output.split("\n").map((l, i) => <span className="lyra-line" key={i}>{l}</span>)}
                 </span>

@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useLayoutEffect, lazy, Suspense, createContext, useContext } from "react";
 import { createRoot } from "react-dom/client";
-import { createBrowserRouter, RouterProvider, Outlet, useLocation } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet, useLocation, useNavigate } from "react-router-dom";
 import useScrollReveal from "./scrollReveal.js";
+import { langFromPath, stripLang, withLang, savedLang, browserLang } from "./i18n.js";
 
 import Home from "./Home.jsx";
 import Experience from "./Experience.jsx";
@@ -32,6 +33,19 @@ const ThemeContext = createContext({ theme: "dark", toggleTheme: () => {} });
 function Layout() {
   const { theme, toggleTheme } = useContext(ThemeContext);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const lang = langFromPath(pathname);
+
+  // The page's language, for screen readers, spelling and translation tools
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+
+  // First visit without a saved choice: switch to Catalan if the browser prefers it
+  useEffect(() => {
+    if (savedLang() || lang === "ca") return;
+    if (browserLang() === "ca") navigate(withLang(stripLang(pathname), "ca"), { replace: true });
+    // Only when the site is first opened
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Every page opens at the top: after a link, the back button or a reload
   useLayoutEffect(() => {
@@ -77,18 +91,24 @@ function InterestsPage() {
   );
 }
 
+// Every page exists twice: in English at /… and in Catalan at /ca/…
+const pages = [
+  { path: "", element: <Home /> },
+  { path: "experience", element: <Experience /> },
+  { path: "education", element: <Education /> },
+  { path: "achievements", element: <Achievements /> },
+  { path: "projects", element: <Projects /> },
+  { path: "projects/:slug", element: <CaseStudy /> },
+  { path: "interests", element: <InterestsPage /> },
+  { path: "privacy", element: <Privacy /> },
+];
+
 const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
-      { path: "/", element: <Home /> },
-      { path: "/experience", element: <Experience /> },
-      { path: "/education", element: <Education /> },
-      { path: "/achievements", element: <Achievements /> },
-      { path: "/projects", element: <Projects /> },
-      { path: "/projects/:slug", element: <CaseStudy /> },
-      { path: "/interests", element: <InterestsPage /> },
-      { path: "/privacy", element: <Privacy /> },
+      ...pages.map(({ path, element }) => ({ path: `/${path}`, element })),
+      ...pages.map(({ path, element }) => ({ path: path ? `/ca/${path}` : "/ca", element })),
     ],
   },
 ]);

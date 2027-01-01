@@ -76,7 +76,16 @@ export default function useScrollReveal(pathname) {
             // At the very top and bottom of the page nothing stays half faded
             const scrolled = window.scrollY;
             const left = document.documentElement.scrollHeight - window.innerHeight - scrolled;
+            // The footer ends the page, so there's almost no scroll left once it shows up: a scroll-linked
+            // fade would be over in one turn of the wheel. It plays a short entrance instead, as soon as it
+            // comes into view, and goes back when it leaves (see #footer .reveal in motion.css).
+            const footerBox = document.getElementById("footer");
+            const footerIn = footerBox ? footerBox.getBoundingClientRect().top < bottom - 8 : false;
             for (const el of blocks) {
+                if (inFooter.has(el)) {
+                    el.classList.toggle("footer-in", footerIn);
+                    continue;
+                }
                 // Its position without our own movement, so the effect doesn't feed on itself
                 const r = el.getBoundingClientRect();
                 const a = applied.get(el) || { y: 0, s: 1 };
@@ -87,14 +96,6 @@ export default function useScrollReveal(pathname) {
                 // Blocks that were on screen when the page opened count as already in
                 const head = headStart.get(el) || 0;
                 let enter = clamp(Math.max((bottom - realTop) / fadeBy + head, 1 - left / fadeBy));
-                if (inFooter.has(el)) {
-                    // The footer ends the page, so there's little scroll left once it shows up:
-                    // it comes in over exactly that distance, from touching the bottom edge to the end
-                    const maxScroll = scrolled + left;
-                    const startsAt = realTop + scrolled - bottom;
-                    const span = maxScroll - startsAt;
-                    if (span > 20 && startsAt > 0) enter = clamp((scrolled - startsAt) / span);
-                }
                 let leave;
                 const sticky = stickyOf.get(el);
                 if (sticky) {
@@ -144,6 +145,7 @@ export default function useScrollReveal(pathname) {
                 const sticky = stickyParent(el);
                 if (sticky && !sticky.classList.contains("cs-sticky")) stickyOf.set(el, sticky);
                 const r = el.getBoundingClientRect();
+                if (inFooter.has(el)) return;
                 if (r.bottom > top && r.top < bottom && window.scrollY < 1) {
                     headStart.set(el, 1 - clamp((bottom - r.top) / fadeBy));
                 }

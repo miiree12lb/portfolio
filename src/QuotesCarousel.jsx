@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import "./css/quotesCarousel.css";
+import { useT } from "./i18n.js";
 
 export default function QuotesCarousel() {
+    const t = useT();
     const quotes = [
         {
             text: "Everybody's a genius. But if you judge a fish by its ability to climb a tree, it will live its whole life believing that it is stupid.",
@@ -68,10 +70,10 @@ export default function QuotesCarousel() {
                     <span className="quote-author">— {quotes[currentIndex].author}</span>
                 </div>
 
-                <button className="carousel-btn prev-btn" onClick={handlePrev} aria-label="Previous quote">
+                <button className="carousel-btn prev-btn" onClick={handlePrev} aria-label={t("Previous quote", "Cita anterior")}>
                     <ChevronLeft size={20} />
                 </button>
-                <button className="carousel-btn next-btn" onClick={handleNext} aria-label="Next quote">
+                <button className="carousel-btn next-btn" onClick={handleNext} aria-label={t("Next quote", "Cita següent")}>
                     <ChevronRight size={20} />
                 </button>
 
@@ -81,7 +83,7 @@ export default function QuotesCarousel() {
                             key={index}
                             className={`dot ${index === currentIndex ? "active" : ""}`}
                             onClick={() => handleDotClick(index)}
-                            aria-label={`Go to quote ${index + 1}`}
+                            aria-label={t(`Go to quote ${index + 1}`, `Anar a la cita ${index + 1}`)}
                         />
                     ))}
                 </div>

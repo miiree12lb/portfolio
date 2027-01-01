@@ -1,8 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import './css/popup.css'; // Carrega el CSS del popup
+import { useT } from './i18n.js';
 
 export default function Popup({ isOpen, onRequestClose, title, content }) {
+    const t = useT();
     const closeButtonRef = useRef(null);
     const onCloseRef = useRef(onRequestClose);
     onCloseRef.current = onRequestClose;
@@ -31,7 +33,7 @@ export default function Popup({ isOpen, onRequestClose, title, content }) {
             <div className="popup-content" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
                 <div className="popup-header">
                     <h3>{title}</h3>
-                    <button ref={closeButtonRef} className="popup-close-btn" onClick={onRequestClose} aria-label="Close">
+                    <button ref={closeButtonRef} className="popup-close-btn" onClick={onRequestClose} aria-label={t("Close", "Tancar")}>
                         <X size={20} />
                     </button>
                 </div>

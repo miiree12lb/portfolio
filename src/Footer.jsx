@@ -8,15 +8,18 @@ import linkedinBlack from "./assets/images/socials/linkedinBlack.png";
 import linktreeBlack from "./assets/images/socials/linktreeBlack.png";
 import logo from "./assets/images/logo.png";
 import "./css/footer.css";
+import { useT, useLocalePath } from "./i18n.js";
 
 export default function Footer({ theme }) {
+    const t = useT();
+    const lp = useLocalePath();
     return (
         <>
-            <Link viewTransition to="/" aria-label="Home">
+            <Link viewTransition to={lp("/")} aria-label={t("Home", "Inici")}>
                 <img alt="" src={logo} id="footer-logo-image" width="56" height="56" />
             </Link>
             <div className="footer-icons-text">
-                <nav aria-label="Elsewhere">
+                <nav aria-label={t("Elsewhere", "A altres llocs")}>
                     <div id="footer-icons">
                         <a href="https://linktr.ee/miiree12lb" target="_blank" rel="noopener noreferrer"><img alt="Linktree" src={theme === "dark" ? linktree : linktreeBlack} width="22" height="22" /></a>
                         <a href="https://www.instagram.com/miiree12lb/" target="_blank" rel="noopener noreferrer"><img alt="Instagram" src={theme === "dark" ? instagram : instagramBlack} width="22" height="22" /></a>
@@ -24,7 +27,7 @@ export default function Footer({ theme }) {
                     </div>
                 </nav>
                 <div id="footer-text">
-                    <span className="nowrap">© Mireia Lopez Bruch</span>{" "}<span className="nowrap">2024–{new Date().getFullYear()} · <Link viewTransition to="/privacy" className="footer-privacy-link">Privacy</Link></span>
+                    <span className="nowrap">© Mireia Lopez Bruch</span>{" "}<span className="nowrap">2024–{new Date().getFullYear()} · <Link viewTransition to={lp("/privacy")} className="footer-privacy-link">{t("Privacy", "Privacitat")}</Link></span>
                 </div>
             </div>
         </>

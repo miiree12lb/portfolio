@@ -3,6 +3,7 @@ import Globe from "react-globe.gl";
 import * as THREE from "three";
 import { useMediaQuery } from "react-responsive";
 import "./css/travelGlobe.css";
+import { useT, useLang, LOCALES } from "./i18n.js";
 
 export default function TravelGlobe({ theme = "dark" }) {
     const globeRef = useRef();
@@ -10,6 +11,8 @@ export default function TravelGlobe({ theme = "dark" }) {
     const [size, setSize] = useState({ width: 0, height: 0 });
     const [countriesGeo, setCountriesGeo] = useState({ features: [] });
     const [selectedCountry, setSelectedCountry] = useState(null);
+    const t = useT();
+    const lang = useLang();
     const isDesktop = useMediaQuery({ query: "(min-width: 531px)" });
 
     // Visited countries, by ISO code, with the name shown in the text list
@@ -21,8 +24,30 @@ export default function TravelGlobe({ theme = "dark" }) {
         PRT: "Portugal", HUN: "Hungary", CZE: "Czechia", SVK: "Slovakia", AUT: "Austria",
         DNK: "Denmark", CAN: "Canada",
     };
+    const visitedCa = {
+        USA: "Estats Units", ESP: "Espanya", FRA: "França", ITA: "Itàlia", VAT: "Ciutat del Vaticà",
+        DEU: "Alemanya", GBR: "Regne Unit", BEL: "Bèlgica", IRL: "Irlanda", NLD: "Països Baixos",
+        CHE: "Suïssa", NOR: "Noruega", SWE: "Suècia", TUR: "Turquia", GRC: "Grècia",
+        HRV: "Croàcia", SVN: "Eslovènia", LUX: "Luxemburg", MCO: "Mònaco", AND: "Andorra",
+        PRT: "Portugal", HUN: "Hongria", CZE: "Txèquia", SVK: "Eslovàquia", AUT: "Àustria",
+        DNK: "Dinamarca", CAN: "Canadà",
+    };
+    const names = lang === "ca" ? visitedCa : visited;
     const visitedISO = Object.keys(visited);
-    const visitedNames = Object.values(visited).sort((a, b) => a.localeCompare(b));
+    const visitedNames = Object.values(names).sort((a, b) => a.localeCompare(b, LOCALES[lang]));
+
+    // Country names on the globe in the page's language (the map data only has English names)
+    const regionNames = (() => {
+        try { return new Intl.DisplayNames([LOCALES[lang]], { type: "region" }); } catch (e) { return null; }
+    })();
+    const countryName = (d) => {
+        const iso = getCountryISO(d);
+        if (names[iso]) return names[iso];
+        if (lang === "ca" && regionNames && d.ISO_A2 && d.ISO_A2 !== "-99") {
+            try { return regionNames.of(d.ISO_A2); } catch (e) { /* unknown code */ }
+        }
+        return d.NAME || d.ADMIN;
+    };
 
     const getCountryISO = (properties) => {
         if (properties.ISO_A3 && properties.ISO_A3 !== "-99") return properties.ISO_A3;
@@ -70,7 +95,7 @@ export default function TravelGlobe({ theme = "dark" }) {
             <div
                 className={`globe-wrapper ${theme}`}
                 role="img"
-                aria-label={`Interactive 3D globe with the ${visitedNames.length} countries I've visited highlighted in gold. The full list follows.`}
+                aria-label={t(`Interactive 3D globe with the ${visitedNames.length} countries I've visited highlighted in gold. The full list follows.`, `Globus 3D interactiu amb els ${visitedNames.length} països que he visitat marcats en daurat. A continuació hi ha la llista completa.`)}
                 ref={wrapperRef}
                 style={{ position: "relative", width: "100%", height: isDesktop ? "420px" : "340px" }}>
                 <Globe
@@ -104,7 +129,7 @@ export default function TravelGlobe({ theme = "dark" }) {
                                 border: 1px solid #94692d; 
                                 font-family: sans-serif;
                             ">
-                                <b>${d.NAME || d.ADMIN}</b> ${visitedISO.includes(iso) ? " (Visited)" : ""}
+                                <b>${countryName(d)}</b> ${visitedISO.includes(iso) ? t(" (Visited)", " (visitat)") : ""}
                             </div>
                         `;
                     }}
@@ -112,7 +137,7 @@ export default function TravelGlobe({ theme = "dark" }) {
             </div>
 
             <details className="globe-list" open={isDesktop}>
-                <summary>{visitedNames.length} countries</summary>
+                <summary>{t(`${visitedNames.length} countries`, `${visitedNames.length} països`)}</summary>
                 <ul>
                     {visitedNames.map((name) => <li key={name}>{name}</li>)}
                 </ul>

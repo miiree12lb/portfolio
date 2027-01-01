@@ -1,23 +1,25 @@
 import React from "react";
 import { ExternalLink } from "lucide-react";
 import "./css/resources.css";
+import { useT } from "./i18n.js";
 
 export default function ResourcesSection() {
+    const t = useT();
     const youtubeChannels = [
-        { name: "QuantumFracture", desc: "Physics & Science animation", url: "https://www.youtube.com/@QuantumFracture" },
-        { name: "Date un Vlog", desc: "Astrophysics & Physics", url: "https://www.youtube.com/@dateunvlog" },
-        { name: "CS50", desc: "Harvard Computer Science", url: "https://www.youtube.com/@cs50" },
-        { name: "Derivando", desc: "Mathematics explained easily", url: "https://www.youtube.com/@Derivando" },
-        { name: "Veritasium", desc: "Science & Engineering", url: "https://www.youtube.com/@veritasium" }
+        { name: "QuantumFracture", desc: t("Physics & Science animation", "Animacions de física i ciència"), url: "https://www.youtube.com/@QuantumFracture" },
+        { name: "Date un Vlog", desc: t("Astrophysics & Physics", "Astrofísica i física"), url: "https://www.youtube.com/@dateunvlog" },
+        { name: "CS50", desc: t("Harvard Computer Science", "Informàtica de Harvard"), url: "https://www.youtube.com/@cs50" },
+        { name: "Derivando", desc: t("Mathematics explained easily", "Matemàtiques explicades de manera senzilla"), url: "https://www.youtube.com/@Derivando" },
+        { name: "Veritasium", desc: t("Science & Engineering", "Ciència i enginyeria"), url: "https://www.youtube.com/@veritasium" }
     ];
 
     const codingResources = [
-        { name: "Jutge.org", desc: "Competitive programming problems", url: "https://jutge.org/" },
-        { name: "HackerRank", desc: "Coding practice & interview prep", url: "https://www.hackerrank.com/" },
-        { name: "CS50 on edX", desc: "HarvardX Computer Science Course", url: "https://www.edx.org/school/harvardx" },
-        { name: "W3Schools", desc: "Web development documentation", url: "https://www.w3schools.com/" },
-        { name: "GeeksForGeeks", desc: "Data structures & algorithms", url: "https://www.geeksforgeeks.org/" },
-        { name: "StackOverflow", desc: "Developer community Q&A", url: "https://stackoverflow.com/" }
+        { name: "Jutge.org", desc: t("Competitive programming problems", "Problemes de programació competitiva"), url: "https://jutge.org/" },
+        { name: "HackerRank", desc: t("Coding practice & interview prep", "Pràctica de programació i preparació d'entrevistes"), url: "https://www.hackerrank.com/" },
+        { name: "CS50 on edX", desc: t("HarvardX Computer Science Course", "Curs d'informàtica de HarvardX"), url: "https://www.edx.org/school/harvardx" },
+        { name: "W3Schools", desc: t("Web development documentation", "Documentació de desenvolupament web"), url: "https://www.w3schools.com/" },
+        { name: "GeeksForGeeks", desc: t("Data structures & algorithms", "Estructures de dades i algorismes"), url: "https://www.geeksforgeeks.org/" },
+        { name: "StackOverflow", desc: t("Developer community Q&A", "Preguntes i respostes de la comunitat de desenvolupadors"), url: "https://stackoverflow.com/" }
     ];
 
     return (
@@ -28,7 +30,7 @@ export default function ResourcesSection() {
                 {/* Bloc 1: YouTube Channels */}
                 <div id="youtube" className="content-card">
                     <div className="card-header">
-                        <h3>YouTube Channels</h3>
+                        <h3>{t("YouTube Channels", "Canals de YouTube")}</h3>
                     </div>
                     <div className="resource-list">
                         {youtubeChannels.map((item, index) => (
@@ -52,7 +54,7 @@ export default function ResourcesSection() {
                 {/* Bloc 2: Web / Coding Courses */}
                 <div id="code" className="content-card">
                     <div className="card-header">
-                        <h3>Learn How to Code</h3>
+                        <h3>{t("Learn How to Code", "Aprendre a programar")}</h3>
                     </div>
                     <div className="resource-list">
                         {codingResources.map((item, index) => (

@@ -1,0 +1,47 @@
+/* EN | CA switch, the same height and border as the theme switch beside it */
+.lang-switch {
+    flex: none;
+    display: inline-flex;
+    height: 32px;
+    padding: 2px;
+    box-sizing: border-box;
+    border: 1px solid var(--accent-gold);
+    border-radius: 32px;
+    background: var(--bg-color);
+}
+.lang-switch button {
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    min-width: 36px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 32px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.lang-switch button:hover { color: var(--hover-color); }
+.lang-switch button[aria-pressed="true"] {
+    background: var(--accent-gold);
+    color: #fff;
+}
+.lang-switch button:focus-visible { outline: 2px solid var(--gold-text); outline-offset: 2px; }
+
+/* The two switches sit together on the right of the bar */
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+}
+
+/* Phones: with both switches in the top bar, the name may take two lines rather than being cut */
+.phone-top .phone-identity span {
+    white-space: normal;
+    line-height: 1.15;
+    overflow: visible;
+    text-overflow: clip;
+}
