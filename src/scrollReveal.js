@@ -14,6 +14,7 @@ const SELECTOR = `:is(${[...BOXES, ...TEXT].join(", ")}):not(${SKIP})`;
 
 const FADE = 200; // pixels over which a block comes in from the bottom
 const LEAVE = 110; // pixels over which it goes out, finishing as it reaches the navigation bar
+const LEAVE_PHONE = 45; // the same on phones, where the screen is short and the bar is close
 const RISE = 56; // how far it travels up while coming in
 const SINK = 16; // how far it drifts up while going out at the top
 const SMALL_IN = 0.86; // size it starts at when coming in
@@ -34,6 +35,7 @@ export default function useScrollReveal(pathname) {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
 
         let blocks = [];
+        let leaveBy = LEAVE;
         let top = 0;
         let bottom = window.innerHeight;
 
@@ -44,6 +46,7 @@ export default function useScrollReveal(pathname) {
             top = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
             const tabsTop = tabs ? tabs.getBoundingClientRect().top : window.innerHeight;
             bottom = Math.min(window.innerHeight, tabsTop > 0 ? tabsTop : window.innerHeight);
+            leaveBy = tabs ? LEAVE_PHONE : LEAVE;
         };
 
         // What each block currently has applied, to work out where it really sits
@@ -72,9 +75,9 @@ export default function useScrollReveal(pathname) {
                     // It fades and shrinks while pushed up from where it sticks until half of it is under the bar
                     const room = Math.max(stuckAt - top + sticky.offsetHeight * 0.5, 1);
                     const pushed = Math.max(0, stuckAt - sticky.getBoundingClientRect().top);
-                    leave = clamp(Math.max(1 - pushed / room, 1 - scrolled / LEAVE));
+                    leave = clamp(Math.max(1 - pushed / room, 1 - scrolled / leaveBy));
                 } else {
-                    leave = clamp(Math.max((realTop - top) / LEAVE, 1 - scrolled / LEAVE));
+                    leave = clamp(Math.max((realTop - top) / leaveBy, 1 - scrolled / leaveBy));
                 }
 
                 const shown = Math.min(enter, leave);
