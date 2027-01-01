@@ -14,8 +14,6 @@ export default function Education() {
     const [isInternationalBaccalaureatePopupOpen, setIsInternationalBaccalaureatePopupOpen] = useState(false);
     const [isSubjectSummaryUTOpen, setIsSubjectSummaryUTOpen] = useState(false);
     const [isSISPopupOpen, setIsSISPopupOpen] = useState(false);
-    const [isSPGPopupOpen, setIsSPGPopupOpen] = useState(false);
-    const [isTEPopupOpen, setIsTEPopupOpen] = useState(false);
     const [isChallengeQ2PopupOpen, setIsChallengeQ2PopupOpen] = useState(false);
     const [isDSAIPopupOpen, setIsDSAIPopupOpen] = useState(false);
     const [isProgrammingParadigmsPopupOpen, setIsProgrammingParadigmsPopupOpen] = useState(false);
@@ -32,12 +30,6 @@ export default function Education() {
 
     const openSISPopup = () => setIsSISPopupOpen(true);
     const closeSISPopup = () => setIsSISPopupOpen(false);
-
-    const openSPGPopup = () => setIsSPGPopupOpen(true);
-    const closeSPGPopup = () => setIsSPGPopupOpen(false);
-
-    const openTEPopup = () => setIsTEPopupOpen(true);
-    const closeTEPopup = () => setIsTEPopupOpen(false);
 
     const openChallengeQ2Popup = () => setIsChallengeQ2PopupOpen(true);
     const closeChallengeQ2Popup = () => setIsChallengeQ2PopupOpen(false);
@@ -154,23 +146,7 @@ export default function Education() {
         </ol>
     );
 
-    const spgPopupContent = (
-        <ol>
-            <li>Describe spatial planning theory, sustainable development, and political context.</li>
-            <li>Analyse spatial planning problems, identifying key stakeholders and trade-offs.</li>
-            <li>Develop and present a concept plan for a spatial planning situation.</li>
-            <li>Evaluate measures to guide and monitor spatial plans.</li>
-        </ol>
-    );
 
-    const tePopupContent = (
-        <ol>
-            <li>Describe cycles of nutrients, water, and carbon (conservation of mass & energy).</li>
-            <li>Schematize complex earth systems into mathematical equations.</li>
-            <li>Apply stochastic techniques to estimate earth system parameters.</li>
-            <li>Interpret uncertainty and variability in model outputs.</li>
-        </ol>
-    );
 
     const challengeQ2Content = (
         <ol>
@@ -205,8 +181,6 @@ export default function Education() {
             <Popup isOpen={isInternationalBaccalaureatePopupOpen} onRequestClose={closeInternationalBaccalaureatePopup} title="International Baccalaureate" content={internationalBaccalaureatePopupContent} />
             <Popup isOpen={isSubjectSummaryUTOpen} onRequestClose={closeSubjectSummaryUTPopup} title="TCS - UT Subject Summary" content={UTsubjectSummary} />
             <Popup isOpen={isSISPopupOpen} onRequestClose={closeSISPopup} title="Spatial Information Science (SIS)" content={sisPopupContent} />
-            <Popup isOpen={isSPGPopupOpen} onRequestClose={closeSPGPopup} title="Spatial Planning for Governance (SPG)" content={spgPopupContent} />
-            <Popup isOpen={isTEPopupOpen} onRequestClose={closeTEPopup} title="Technical Engineering (TE)" content={tePopupContent} />
             <Popup isOpen={isChallengeQ2PopupOpen} onRequestClose={closeChallengeQ2Popup} title="Challenge Q2" content={challengeQ2Content} />
             <Popup isOpen={isDSAIPopupOpen} onRequestClose={closeDSAIPopup} title="DS & AI: Seeing through the hype" content={DSAIPopupContent} />
             <Popup isOpen={isProgrammingParadigmsPopupOpen} onRequestClose={closeProgrammingParadigmsPopup} title="Programming Paradigms" content={programmingParadigmsPopupContent} />
@@ -345,11 +319,9 @@ export default function Education() {
                         <div className="info-box">
                             <h4>Adapting to Climate Change with Spatial Engineering</h4>
                             <p className="box-type">Minor</p>
-                            <p className="box-desc">Offered by Master Spatial Engineering. Covers spatial data and governance.</p>
+                            <p className="box-desc">Offered by Master Spatial Engineering. I took the Spatial Information Science module, followed by the Q2 challenge.</p>
                             <div className="badge-group">
                                 <span {...clickable(openSISPopup)}>SIS Module</span>
-                                <span {...clickable(openSPGPopup)}>SPG Module</span>
-                                <span {...clickable(openTEPopup)}>TE Module</span>
                                 <span {...clickable(openChallengeQ2Popup)}>Challenge Q2</span>
                             </div>
                         </div>
