@@ -1,6 +1,6 @@
-import React, { useState, useEffect, lazy, Suspense, createContext, useContext } from "react";
+import React, { useState, useEffect, useLayoutEffect, lazy, Suspense, createContext, useContext } from "react";
 import { createRoot } from "react-dom/client";
-import { createBrowserRouter, RouterProvider, Outlet, ScrollRestoration, useLocation } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet, useLocation } from "react-router-dom";
 import useScrollReveal from "./scrollReveal.js";
 
 import Home from "./Home.jsx";
@@ -32,6 +32,13 @@ const ThemeContext = createContext({ theme: "dark", toggleTheme: () => {} });
 function Layout() {
   const { theme, toggleTheme } = useContext(ThemeContext);
   const { pathname } = useLocation();
+
+  // Every page opens at the top: after a link, the back button or a reload
+  useLayoutEffect(() => {
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   useScrollReveal(pathname);
 
   // Browsers without page transitions still get a short fade when the page changes
@@ -45,8 +52,6 @@ function Layout() {
   }, [pathname]);
   return (
     <>
-      {/* Positions are remembered per page, so opening another page never reuses this one's */}
-      <ScrollRestoration getKey={(location) => location.pathname} />
       <PageTitle />
       <Navbar theme={theme} toggleTheme={toggleTheme} />
 
