@@ -139,9 +139,9 @@ export default function useScrollReveal(pathname) {
             const footer = document.getElementById("footer");
             const found = [...route.querySelectorAll(SELECTOR), ...(footer ? footer.querySelectorAll(FOOTER) : [])];
             found.forEach((el) => {
+                if (el.closest("#footer")) inFooter.add(el);
                 if (el.classList.contains("reveal")) return;
                 el.classList.add("reveal");
-                if (el.closest("#footer")) inFooter.add(el);
                 const sticky = stickyParent(el);
                 if (sticky && !sticky.classList.contains("cs-sticky")) stickyOf.set(el, sticky);
                 const r = el.getBoundingClientRect();

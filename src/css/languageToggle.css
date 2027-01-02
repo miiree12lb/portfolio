@@ -1,7 +1,9 @@
 /* EN | CA switch, the same height and border as the theme switch beside it */
 .lang-switch {
+    position: relative;
     flex: none;
-    display: inline-flex;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
     height: 32px;
     padding: 2px;
     box-sizing: border-box;
@@ -9,7 +11,23 @@
     border-radius: 32px;
     background: var(--bg-color);
 }
+/* The gold highlight that slides between the two languages */
+.lang-switch::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 2px;
+    width: calc(50% - 2px);
+    border-radius: 32px;
+    background: var(--accent-gold);
+    transition: transform 0.3s ease;
+}
+.lang-switch:has(button[lang="ca"][aria-pressed="true"])::before {
+    transform: translateX(100%);
+}
 .lang-switch button {
+    position: relative;
     font: inherit;
     font-size: 0.78rem;
     font-weight: 700;
@@ -21,14 +39,15 @@
     background: transparent;
     color: var(--text-muted);
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: color 0.2s ease;
 }
 .lang-switch button:hover { color: var(--hover-color); }
-.lang-switch button[aria-pressed="true"] {
-    background: var(--accent-gold);
-    color: #fff;
-}
+.lang-switch button[aria-pressed="true"] { color: #fff; }
 .lang-switch button:focus-visible { outline: 2px solid var(--gold-text); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .lang-switch::before { transition: none; }
+}
 
 /* The two switches sit together on the right of the bar */
 .nav-controls {

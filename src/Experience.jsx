@@ -36,7 +36,7 @@ const experience = [
                     ["Short videos that explain computer science: cryptography (from Caesar ciphers to HTTPS and the quantum threat), programming paradigms, and building software with AI.",
                      "Vídeos curts que expliquen informàtica: criptografia (del xifratge de Cèsar a HTTPS i l'amenaça quàntica), paradigmes de programació i com fer programari amb IA."],
                 ],
-                link: { to: "https://videos.miiree12lb.site/", label: ["Watch the videos", "Veure els vídeos"] },
+                link: { to: "https://www.instagram.com/miiree12lb.cs/", label: ["Watch profile and videos", "Veure els vídeos i el perfil"] },
             },
         ],
     },

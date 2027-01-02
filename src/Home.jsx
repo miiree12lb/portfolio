@@ -11,7 +11,6 @@ import "./css/home.css";
 import "./css/caseStudy.css";
 
 const GITHUB_URL = "https://github.com/miiree12lb";
-const VIDEOS_URL = "https://videos.miiree12lb.site/";
 
 /* The intro plays once, when the site is opened or refreshed. Coming back to Home from
    another page shows it straight away, and so does a system setting for reduced motion. */
@@ -76,8 +75,8 @@ export default function Home() {
                         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary">
                             GitHub <ExternalLink size={16} />
                         </a>
-                        <a href={VIDEOS_URL} target="_blank" rel="noopener noreferrer" className="btn-tertiary">
-                            {t("Watch my videos", "Veure els meus vídeos")} <ExternalLink size={16} />
+                        <a href="/Mireia Lopez Bruch - CV.pdf" target="_blank" rel="noopener noreferrer" className="btn-tertiary">
+                            CV <ExternalLink size={16} />
                         </a>
                     </div>
 

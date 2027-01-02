@@ -37,7 +37,7 @@ export default function Achievements() {
             </p>
             <a 
                 className="paper-link" 
-                href="https://drive.google.com/file/d/1_YvJ4za5SmY7GrqMH3CNjQNX1AtdQxy1/view?usp=sharing" 
+                href="Article.pdf"
                 target="_blank" 
                 rel="noopener noreferrer"
             >
